@@ -171,7 +171,8 @@ const Dishes = () => {
                   <Card sx={{ height: "450px", position: "relative", mb: 8 }}>
                     <CardMedia
                       component="img"
-                      image={`http://localhost:5000/${dish.image}`}
+                      // image={`http://localhost:5000/${dish.image}`}
+                      image={`${import.meta.env.VITE_API_URL}/Uploadimages/${dish.image}`}
                       sx={{ height: "200px" }}
                     />
                     <CardContent>

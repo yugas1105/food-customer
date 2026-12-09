@@ -97,7 +97,8 @@ const OrderDetails = () => {
                 >
                   <CardMedia
                     component="img"
-                    image={`http://localhost:5000/${dish.food.image}`}
+                    // image={`http://localhost:5000/${dish.food.image}`}
+                    image={`${import.meta.env.VITE_API_URL}/Uploadimages/${dish.food.image}`}
                     alt={dish.food.foodname}
                     sx={{
                       width: 70,

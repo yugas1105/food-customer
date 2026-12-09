@@ -93,9 +93,7 @@ const Home = () => {
   useEffect(() => {
     let fetchTopDish = async () => {
       try {
-        let result = await API.get(
-          "/api/fetchtopdishes"
-        );
+        let result = await API.get("/api/fetchtopdishes");
         console.log("DATA", result.data);
         settopDishes(result.data);
       } catch (error) {
@@ -439,7 +437,8 @@ const Home = () => {
 
                 <CardMedia
                   component="img"
-                  image={`http://localhost:5000/${dish.image}`}
+                  // image={`http://localhost:5000/${dish.image}`}
+                  image={`${import.meta.env.VITE_API_URL}/Uploadimages/${dish.image}`}
                   alt={dish.foodname}
                   sx={{
                     height: 180,
@@ -552,7 +551,8 @@ const Home = () => {
                 <ListItemAvatar>
                   <Avatar
                     variant="rounded"
-                    src={`http://localhost:5000/${dish.image}`}
+                    // src={`http://localhost:5000/${dish.image}`}
+                    src={`${import.meta.env.VITE_API_URL}/Uploadimages/${dish.image}`}
                     alt={dish.foodname}
                     sx={{ width: 60, height: 60, mr: 2 }}
                   />
