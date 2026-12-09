@@ -4,6 +4,7 @@ import React from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { loginUser } from "./reduxwork/UserSlice";
+import API from "../API";
 
 const Login = () => {
   let navigator = useNavigate();
@@ -15,8 +16,8 @@ const Login = () => {
     let loginData = Object.fromEntries(formData.entries());
 
     try {
-      let result = await axios.post(
-        "http://localhost:5000/api/dologin",
+      let result = await API.post(
+        "/api/dologin",
         loginData
       );
       console.log("FDATA", result.data.data);

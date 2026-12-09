@@ -29,9 +29,10 @@ import newsticker from "../assets/foodpics/newsticker.png";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import { useNavigate } from "react-router-dom";
 import Footer from "./Footer";
-import axios from "axios";
+// import axios from "axios";
 import { useDispatch } from "react-redux";
 import { addItem } from "./reduxwork/CartSlice";
+import API from "../API";
 
 const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
@@ -79,7 +80,7 @@ const Home = () => {
   useEffect(() => {
     let fetchRecentDish = async () => {
       try {
-        let result = await axios.get("http://localhost:5000/api/fetchrecent");
+        let result = await API.get("/api/fetchrecent");
         console.log("DATA", result.data.data);
         setrecentDish(result.data.data);
       } catch (error) {
@@ -92,8 +93,8 @@ const Home = () => {
   useEffect(() => {
     let fetchTopDish = async () => {
       try {
-        let result = await axios.get(
-          "http://localhost:5000/api/fetchtopdishes"
+        let result = await API.get(
+          "/api/fetchtopdishes"
         );
         console.log("DATA", result.data);
         settopDishes(result.data);

@@ -16,7 +16,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import axios from "axios";
+// import axios from "axios";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addItem } from "./reduxwork/CartSlice";
@@ -25,6 +25,7 @@ import { useLocation } from "react-router-dom";
 import StarsIcon from "@mui/icons-material/Stars";
 import Rating from "@mui/material/Rating";
 import { useAlert } from "../custom/CustomAlert";
+import API from "../API";
 
 const labels = {
   1: "Poor",
@@ -57,7 +58,7 @@ const Dishes = () => {
   useEffect(() => {
     let fetchDishes = async () => {
       try {
-        let result = await axios.get("http://localhost:5000/api/fetchfood");
+        let result = await API.get("/api/fetchfood");
         console.log("DATA", result.data.data);
         setallDishes(result.data.data);
       } catch (error) {
@@ -76,8 +77,8 @@ const Dishes = () => {
     console.log("RDATA", reqReviewData);
     setselectedDish(reqReviewData);
     try {
-      let result = await axios.post(
-        "http://localhost:5000/api/createreview",
+      let result = await API.post(
+        "/api/createreview",
         reqReviewData
       );
       showAlert("Review Submitted", "success");

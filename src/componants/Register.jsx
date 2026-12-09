@@ -3,6 +3,7 @@ import axios from "axios";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useAlert } from "../custom/CustomAlert";
+import API from "../API";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ const Register = () => {
     const reqFormData = Object.fromEntries(formData.entries());
 
     try {
-      await axios.post("http://localhost:5000/api/createcustomer", {
+      await API.post("/api/createcustomer", {
         ...reqFormData,
         address: {
           street: reqFormData["street"],

@@ -13,8 +13,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useAlert } from "../custom/CustomAlert";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import BillPDF from "../template/BillPDF"; // assuming this is correct
+import API from "../API";
 
-import axios from "axios";
+// import axios from "axios";
 
 const OrderDetails = () => {
   const orderData = useLocation().state;
@@ -23,7 +24,7 @@ const OrderDetails = () => {
 
   let deleteOrderReq = async (orderId) => {
     try {
-      let result = await axios.delete(`http://localhost:5000/api/deleteorder`, {
+      let result = await API.delete(`/api/deleteorder`, {
         data: { orderId },
       });
       showAlert("Order Cancelled", "error");

@@ -9,6 +9,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
 import LocalDiningIcon from "@mui/icons-material/LocalDining";
 import LocalShippingIcon from "@mui/icons-material/LocalShipping";
+import API from "../API";
 
 const Order = () => {
   const navigate = useNavigate();
@@ -18,8 +19,8 @@ const Order = () => {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const result = await axios.post(
-          "http://localhost:5000/api/fetchordersbycustomer",
+        const result = await API.post(
+          "/api/fetchordersbycustomer",
           {
             customerId: userData._id,
           }

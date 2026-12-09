@@ -17,8 +17,9 @@ import {
   removeItem,
   clearCart,
 } from "./reduxwork/CartSlice";
-import axios from "axios";
+// import axios from "axios";
 import { useAlert } from "../custom/CustomAlert";
+import API from "../API";
 
 const Cart = () => {
   let { cartItem, cartTotal } = useSelector((state) => state.cart);
@@ -50,7 +51,7 @@ const Cart = () => {
     }
 
     try {
-      const razorpay = await axios.post(`http://localhost:5000/api/razorpayorder`,
+      const razorpay = await API.post(`/api/razorpayorder`,
         {
           customer: userData._id, // ✅ match what backend expects
           amount: cartTotal,
@@ -101,8 +102,8 @@ const Cart = () => {
     };
 
     try {
-      let result = await axios.post(
-        "http://localhost:5000/api/createorder",
+      let result = await API.post(
+        "/api/createorder",
         reqBody
       );
       console.log(result.data);
