@@ -26,6 +26,7 @@ import StarsIcon from "@mui/icons-material/Stars";
 import Rating from "@mui/material/Rating";
 import { useAlert } from "../custom/CustomAlert";
 import API from "../API";
+import getImageUrl from "../utils/getImageUrl";
 
 const labels = {
   1: "Poor",
@@ -172,7 +173,7 @@ const Dishes = () => {
                     <CardMedia
                       component="img"
                       // image={`http://localhost:5000/${dish.image}`}
-                      image={`${import.meta.env.VITE_API_URL}/Uploadimages/${dish.image}`}
+                      image={getImageUrl(dish.image)}
                       sx={{ height: "200px" }}
                     />
                     <CardContent>

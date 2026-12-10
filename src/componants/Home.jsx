@@ -33,6 +33,7 @@ import Footer from "./Footer";
 import { useDispatch } from "react-redux";
 import { addItem } from "./reduxwork/CartSlice";
 import API from "../API";
+import getImageUrl from "../utils/getImageUrl";
 
 const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
@@ -438,7 +439,7 @@ const Home = () => {
                 <CardMedia
                   component="img"
                   // image={`http://localhost:5000/${dish.image}`}
-                  image={`${import.meta.env.VITE_API_URL}/Uploadimages/${dish.image}`}
+                  image={getImageUrl(dish.image)}
                   alt={dish.foodname}
                   sx={{
                     height: 180,
@@ -552,7 +553,7 @@ const Home = () => {
                   <Avatar
                     variant="rounded"
                     // src={`http://localhost:5000/${dish.image}`}
-                    src={`${import.meta.env.VITE_API_URL}/Uploadimages/${dish.image}`}
+                    src={getImageUrl(dish.image)}
                     alt={dish.foodname}
                     sx={{ width: 60, height: 60, mr: 2 }}
                   />

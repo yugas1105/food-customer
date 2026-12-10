@@ -14,6 +14,7 @@ import { useAlert } from "../custom/CustomAlert";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import BillPDF from "../template/BillPDF"; // assuming this is correct
 import API from "../API";
+import getImageUrl from "../utils/getImageUrl";
 
 // import axios from "axios";
 
@@ -98,7 +99,7 @@ const OrderDetails = () => {
                   <CardMedia
                     component="img"
                     // image={`http://localhost:5000/${dish.food.image}`}
-                    image={`${import.meta.env.VITE_API_URL}/Uploadimages/${dish.food.image}`}
+                    image={getImageUrl(dish.food.image)}
                     alt={dish.food.foodname}
                     sx={{
                       width: 70,
