@@ -127,7 +127,7 @@ const Home = () => {
           mt: 3.5,
           overflow: "hidden", // hides scroll bar
           position: "relative",
-          backgroundColor:"rgb(249, 249, 249)"
+          backgroundColor: "rgb(249, 249, 249)",
         }}
       >
         {/* Carousel */}
@@ -166,19 +166,21 @@ const Home = () => {
                   left: 0,
                   width: "100%",
                   height: "100%",
-                  // backgroundColor: "rgba(0, 0, 0, 0)",
                   color: "#fff",
                   display: "flex",
                   flexDirection: "column",
-                  justifyContent: "left",
-                  alignItems: "end",
-                  textAlign: "center",
-                  px: 2,
+                  justifyContent: "flex-end",
+                  alignItems: "flex-end",
+                  textAlign: "right",
+                  px: 3,
+                  pb: 3,
+                  boxSizing: "border-box",
                 }}
               >
                 <Typography variant="h3" sx={{ fontWeight: "bold" }}>
                   {step.title}
                 </Typography>
+
                 <Typography variant="subtitle1" sx={{ mt: 1 }}>
                   {step.caption}
                 </Typography>

@@ -1,4 +1,3 @@
-
 import {
   Box,
   Button,
@@ -65,7 +64,7 @@ const Dishes = () => {
 
   const [allDishes, setallDishes] = useState([]);
   const [selectedCategory, setselectedCategory] = useState(
-    dishCategory || "All"
+    dishCategory || "All",
   );
 
   const [filterDishes, setfilterDishes] = useState([]);
@@ -92,8 +91,7 @@ const Dishes = () => {
   useEffect(() => {
     const filtered = allDishes.filter(
       (dish) =>
-        selectedCategory === "All" ||
-        dish.category === selectedCategory
+        selectedCategory === "All" || dish.category === selectedCategory,
     );
 
     setfilterDishes(filtered);
@@ -145,21 +143,17 @@ const Dishes = () => {
     fontWeight: 700,
     cursor: "pointer",
 
-    backgroundColor:
-      selectedCategory === category ? "#E85D04" : "#FFF8F0",
+    backgroundColor: selectedCategory === category ? "#E85D04" : "#FFF8F0",
 
     color: selectedCategory === category ? "#fff" : "#59351F",
 
     border:
-      selectedCategory === category
-        ? "1px solid #E85D04"
-        : "1px solid #E8CBB3",
+      selectedCategory === category ? "1px solid #E85D04" : "1px solid #E8CBB3",
 
     transition: "all 0.3s ease",
 
     "&:hover": {
-      backgroundColor:
-        selectedCategory === category ? "#D62828" : "#FFE6D0",
+      backgroundColor: selectedCategory === category ? "#D62828" : "#FFE6D0",
       borderColor: "#E85D04",
       transform: "translateY(-2px)",
     },
@@ -221,13 +215,9 @@ const Dishes = () => {
             <Chip
               key={category.value}
               label={category.label}
-              onClick={() =>
-                setselectedCategory(category.value)
-              }
+              onClick={() => setselectedCategory(category.value)}
               variant={
-                selectedCategory === category.value
-                  ? "filled"
-                  : "outlined"
+                selectedCategory === category.value ? "filled" : "outlined"
               }
               sx={chipStyle(category.value)}
             />
@@ -258,14 +248,12 @@ const Dishes = () => {
                   overflow: "hidden",
                   backgroundColor: "#fff",
                   border: "1px solid #F3E1D1",
-                  boxShadow:
-                    "0 4px 15px rgba(89,53,31,0.08)",
+                  boxShadow: "0 4px 15px rgba(89,53,31,0.08)",
                   transition: "all 0.3s ease",
 
                   "&:hover": {
                     transform: "translateY(-8px)",
-                    boxShadow:
-                      "0 12px 28px rgba(89,53,31,0.18)",
+                    boxShadow: "0 12px 28px rgba(89,53,31,0.18)",
                   },
                 }}
               >
@@ -285,22 +273,29 @@ const Dishes = () => {
                       },
                     }}
                   />
-
-                  <Chip
-                    label={dish.category}
-                    size="small"
-                    sx={{
-                      position: "absolute",
-                      top: 12,
-                      left: 12,
-                      backgroundColor: "#E85D04",
-                      color: "#fff",
-                      fontWeight: 700,
-                      textTransform: "capitalize",
-                    }}
-                  />
                 </Box>
-
+                {/* Category Label */}
+                <Box sx={{ mb: 1 }}>
+                  <Typography
+                    component="span"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      color: "#E85D04",
+                      backgroundColor: "#FFF1E6",
+                      px: 1.3,
+                      py: 0.5,
+                      borderRadius: "6px",
+                      fontSize: "11px",
+                      fontWeight: 800,
+                      letterSpacing: "0.6px",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {dish.category?.replace("-", " ")}
+                  </Typography>
+                </Box>
+                
                 {/* Food Details */}
                 <CardContent sx={{ flexGrow: 1, p: 2.2 }}>
                   <Typography
@@ -388,22 +383,18 @@ const Dishes = () => {
                     startIcon={<AddIcon />}
                     sx={{
                       flex: 1,
-                      background:
-                        "linear-gradient(135deg, #E85D04, #D62828)",
+                      background: "linear-gradient(135deg, #E85D04, #D62828)",
                       color: "#fff",
                       fontWeight: 700,
                       fontSize: "13px",
                       borderRadius: "25px",
                       textTransform: "none",
                       py: 1,
-                      boxShadow:
-                        "0 4px 10px rgba(232,93,4,0.2)",
+                      boxShadow: "0 4px 10px rgba(232,93,4,0.2)",
 
                       "&:hover": {
-                        background:
-                          "linear-gradient(135deg, #D62828, #A4161A)",
-                        boxShadow:
-                          "0 6px 15px rgba(214,40,40,0.3)",
+                        background: "linear-gradient(135deg, #D62828, #A4161A)",
+                        boxShadow: "0 6px 15px rgba(214,40,40,0.3)",
                       },
                     }}
                   >
@@ -440,9 +431,7 @@ const Dishes = () => {
               py: 8,
             }}
           >
-            <RestaurantMenuIcon
-              sx={{ fontSize: 60, color: "#E8CBB3" }}
-            />
+            <RestaurantMenuIcon sx={{ fontSize: 60, color: "#E8CBB3" }} />
 
             <Typography
               variant="h6"
@@ -479,8 +468,7 @@ const Dishes = () => {
         {/* Dialog Heading */}
         <DialogTitle
           sx={{
-            background:
-              "linear-gradient(135deg, #E85D04, #D62828)",
+            background: "linear-gradient(135deg, #E85D04, #D62828)",
             color: "#fff",
             fontWeight: 800,
             display: "flex",
@@ -489,11 +477,7 @@ const Dishes = () => {
           }}
         >
           Share Your Review!
-
-          <IconButton
-            onClick={closeDialog}
-            sx={{ color: "#fff" }}
-          >
+          <IconButton onClick={closeDialog} sx={{ color: "#fff" }}>
             <CloseIcon />
           </IconButton>
         </DialogTitle>
@@ -533,9 +517,7 @@ const Dishes = () => {
                 name="rating"
                 precision={0.5}
                 value={allReviews}
-                onChange={(event, newValue) =>
-                  setallReviews(newValue || 0)
-                }
+                onChange={(event, newValue) => setallReviews(newValue || 0)}
                 sx={{
                   color: "#E85D04",
                   fontSize: "30px",
@@ -580,23 +562,11 @@ const Dishes = () => {
             />
 
             {/* Hidden Fields */}
-            <input
-              type="hidden"
-              name="food"
-              value={selectedDish?._id || ""}
-            />
+            <input type="hidden" name="food" value={selectedDish?._id || ""} />
 
-            <input
-              type="hidden"
-              name="customer"
-              value={userData?._id || ""}
-            />
+            <input type="hidden" name="customer" value={userData?._id || ""} />
 
-            <input
-              type="hidden"
-              name="rating"
-              value={allReviews}
-            />
+            <input type="hidden" name="rating" value={allReviews} />
           </DialogContent>
 
           {/* Dialog Actions */}
@@ -623,8 +593,7 @@ const Dishes = () => {
               type="submit"
               disabled={allReviews === 0}
               sx={{
-                background:
-                  "linear-gradient(135deg, #E85D04, #D62828)",
+                background: "linear-gradient(135deg, #E85D04, #D62828)",
                 color: "#fff",
                 fontWeight: 700,
                 px: 3,
@@ -632,8 +601,7 @@ const Dishes = () => {
                 textTransform: "none",
 
                 "&:hover": {
-                  background:
-                    "linear-gradient(135deg, #D62828, #A4161A)",
+                  background: "linear-gradient(135deg, #D62828, #A4161A)",
                 },
               }}
             >
