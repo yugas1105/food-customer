@@ -29,7 +29,7 @@ const MyAppBar = () => {
     { label: "Home", path: "/" },
     { label: "Dishes", path: "/dishes" },
     { label: "Order", path: "/order" },
-    ...(isLogin ? [{ label: "Profile", path: "/profile" }] : []),
+    // ...(isLogin ? [{ label: "Profile", path: "/profile" }] : []),
   ];
 
   return (

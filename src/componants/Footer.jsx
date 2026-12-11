@@ -1,234 +1,287 @@
+
+import React from "react";
+
 import {
   Box,
   Divider,
-  List,
-  ListItem,
-  ListItemText,
-  Paper,
   Typography,
+  IconButton,
+  Stack,
+  Container,
+  Link,
 } from "@mui/material";
-import React from "react";
-import { useNavigate } from "react-router-dom";
+
+import RestaurantIcon from "@mui/icons-material/Restaurant";
 import GoogleIcon from "@mui/icons-material/Google";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import XIcon from "@mui/icons-material/X";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 
+import { useNavigate } from "react-router-dom";
+
 const Footer = () => {
-  let navigator = useNavigate();
+  const navigate = useNavigate();
+
+  const navItems = [
+    { label: "Home", path: "/" },
+    { label: "Dishes", path: "/dishes" },
+    { label: "Cart", path: "/cart" },
+    { label: "Order", path: "/order" },
+    { label: "Profile", path: "/profile" },
+    { label: "Login", path: "/login" },
+  ];
+
+  const socialLinks = [
+    {
+      icon: <GoogleIcon />,
+      link: "https://www.google.com",
+      label: "Google",
+    },
+    {
+      icon: <WhatsAppIcon />,
+      link: "https://web.whatsapp.com/",
+      label: "WhatsApp",
+    },
+    {
+      icon: <InstagramIcon />,
+      link: "https://www.instagram.com/",
+      label: "Instagram",
+    },
+    {
+      icon: <FacebookIcon />,
+      link: "https://www.facebook.com/",
+      label: "Facebook",
+    },
+    {
+      icon: <XIcon />,
+      link: "https://x.com/",
+      label: "X",
+    },
+  ];
 
   return (
-    <>
-      <Paper
-        sx={{
-          height: 140,
-          backgroundColor: "#0B0B45",
-          display: "flex",
-          mt: 5,
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <Box>
+    <Box
+      component="footer"
+      sx={{
+        background:
+          "linear-gradient(135deg, #3D2314 0%, #59351F 55%, #7A321C 100%)",
+        color: "#FFF8F0",
+        mt: 5,
+        pt: 5,
+        pb: 2,
+      }}
+    >
+      <Container maxWidth="lg">
+
+        {/* Footer Main Content */}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 4,
+            pb: 4,
+          }}
+        >
+
+          {/* Brand Section */}
           <Box
             sx={{
-              display: "flex",
-              gap: 3,
-              justifyContent: "center",
+              textAlign: { xs: "center", md: "left" },
             }}
           >
-            <GoogleIcon
+            <Box
               sx={{
-                fontSize: 28,
-                backgroundColor: "#ccc",
-                p: 0.6,
-                borderRadius: 50,
-                color: "black",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: { xs: "center", md: "flex-start" },
+                gap: 1,
+                mb: 1,
               }}
-              onClick={() => window.open("https://www.google.com")}
-            />
-            <WhatsAppIcon
+            >
+              <RestaurantIcon
+                sx={{
+                  fontSize: 38,
+                  color: "#FFBA08",
+                }}
+              />
+
+              <Typography
+                variant="h4"
+                sx={{
+                  fontWeight: 900,
+                  letterSpacing: "-1px",
+                  color: "#FFF8F0",
+                }}
+              >
+                Food
+                <Box
+                  component="span"
+                  sx={{ color: "#FFBA08" }}
+                >
+                  Kart
+                </Box>
+              </Typography>
+            </Box>
+
+            <Typography
+              variant="body2"
               sx={{
-                fontSize: 28,
-                backgroundColor: "#ccc",
-                p: 0.6,
-                borderRadius: 50,
-                color: "black",
+                color: "#E8CBB3",
+                maxWidth: 280,
+                lineHeight: 1.8,
               }}
-              onClick={() => window.open("https://web.whatsapp.com/")}
-            />
-            <InstagramIcon
-              sx={{
-                fontSize: 28,
-                backgroundColor: "#ccc",
-                p: 0.6,
-                borderRadius: 50,
-                color: "black",
-              }}
-              onClick={() => window.open("https://www.instagram.com/")}
-            />
-            <FacebookIcon
-              sx={{
-                fontSize: 28,
-                backgroundColor: "#ccc",
-                p: 0.6,
-                borderRadius: 50,
-                color: "black",
-              }}
-              onClick={() => window.open("https://www.facebook.com/")}
-            />
-            <XIcon
-              sx={{
-                fontSize: 28,
-                backgroundColor: "#ccc",
-                p: 0.5,
-                borderRadius: 50,
-                color: "black",
-              }}
-              onClick={() => window.open("https://www.x.com/")}
-            />
+            >
+              Delicious food, fresh flavors and happiness
+              delivered straight to your doorstep!
+            </Typography>
           </Box>
 
-          <List
+          {/* Quick Links */}
+          <Box sx={{ textAlign: { xs: "center", md: "left" } }}>
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 800,
+                color: "#FFBA08",
+                mb: 2,
+              }}
+            >
+              Quick Links
+            </Typography>
+
+            <Stack
+              direction="row"
+              flexWrap="wrap"
+              justifyContent="center"
+              sx={{
+                gap: { xs: 2, md: 2.5 },
+                maxWidth: 380,
+              }}
+            >
+              {navItems.map((item) => (
+                <Link
+                  key={item.label}
+                  component="button"
+                  underline="none"
+                  onClick={() => navigate(item.path)}
+                  sx={{
+                    color: "#E8CBB3",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    background: "none",
+                    border: "none",
+                    transition: "0.3s",
+
+                    "&:hover": {
+                      color: "#FFBA08",
+                      transform: "translateY(-2px)",
+                    },
+                  }}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </Stack>
+          </Box>
+
+          {/* Social Media */}
+          <Box sx={{ textAlign: "center" }}>
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 800,
+                color: "#FFBA08",
+                mb: 2,
+              }}
+            >
+              Follow Us
+            </Typography>
+
+            <Stack
+              direction="row"
+              spacing={1.2}
+              justifyContent="center"
+            >
+              {socialLinks.map((social) => (
+                <IconButton
+                  key={social.label}
+                  aria-label={social.label}
+                  onClick={() =>
+                    window.open(
+                      social.link,
+                      "_blank",
+                      "noopener,noreferrer"
+                    )
+                  }
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    color: "#59351F",
+                    backgroundColor: "#FFF8F0",
+                    transition: "all 0.3s ease",
+
+                    "&:hover": {
+                      backgroundColor: "#E85D04",
+                      color: "#fff",
+                      transform: "translateY(-5px)",
+                      boxShadow:
+                        "0 5px 12px rgba(0,0,0,0.25)",
+                    },
+                  }}
+                >
+                  {social.icon}
+                </IconButton>
+              ))}
+            </Stack>
+          </Box>
+        </Box>
+
+        {/* Divider */}
+        <Divider
+          sx={{
+            borderColor: "rgba(255,248,240,0.2)",
+            mb: 2,
+          }}
+        />
+
+        {/* Copyright */}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", sm: "row" },
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 1,
+            textAlign: "center",
+          }}
+        >
+          <Typography
+            variant="caption"
             sx={{
-              display: "flex",
-              color: "#ccc",
-              gap: 4,
-              height: 20,
-              mb: 2,
+              color: "#E8CBB3",
+              fontSize: "13px",
             }}
           >
-            <ListItem
-              onClick={() => navigator("/")}
-              sx={{
-                p: 0.5,
-                minHeight: 24,
-                "&:hover .MuiTypography-root": {
-                  color: "#fff", // color on hover
-                },
-                cursor: "pointer",
-              }}
-            >
-              <ListItemText
-                primary="Home"
-                primaryTypographyProps={{ fontSize: "0.8rem", color: "#ccc" }}
-              />
-            </ListItem>
-
-            <ListItem
-              onClick={() => {
-                navigator("/dishes");
-              }}
-              sx={{
-                p: 0.5,
-                minHeight: 24,
-                "&:hover .MuiTypography-root": {
-                  color: "#fff", // color on hover
-                },
-                cursor: "pointer",
-              }}
-            >
-              <ListItemText
-                primary="Dishes"
-                primaryTypographyProps={{ fontSize: "0.8rem", color: "#ccc" }}
-              />
-            </ListItem>
-
-            <ListItem
-              onClick={() => {
-                navigator("/cart");
-              }}
-              sx={{
-                p: 0.5,
-                minHeight: 24,
-                "&:hover .MuiTypography-root": {
-                  color: "#fff", // color on hover
-                },
-                cursor: "pointer",
-              }}
-            >
-              <ListItemText
-                primary="Cart"
-                primaryTypographyProps={{ fontSize: "0.8rem", color: "#ccc" }}
-              />
-            </ListItem>
-
-            <ListItem
-              onClick={() => {
-                navigator("/order");
-              }}
-              sx={{
-                p: 0.5,
-                minHeight: 24,
-                "&:hover .MuiTypography-root": {
-                  color: "#fff", // color on hover
-                },
-                cursor: "pointer",
-              }}
-            >
-              <ListItemText
-                primary="Order"
-                primaryTypographyProps={{ fontSize: "0.8rem", color: "#ccc" }}
-              />
-            </ListItem>
-
-            <ListItem
-              onClick={() => {
-                navigator("/profile");
-              }}
-              sx={{
-                p: 0.5,
-                minHeight: 24,
-                "&:hover .MuiTypography-root": {
-                  color: "#fff", // color on hover
-                },
-                cursor: "pointer",
-              }}
-            >
-              <ListItemText
-                primary="Profile"
-                primaryTypographyProps={{ fontSize: "0.8rem", color: "#ccc" }}
-              />
-            </ListItem>
-
-            <ListItem
-              onClick={() => {
-                navigator("/login");
-              }}
-              sx={{
-                p: 0.5,
-                minHeight: 24,
-                "&:hover .MuiTypography-root": {
-                  color: "#fff", // color on hover
-                },
-                cursor: "pointer",
-              }}
-            >
-              <ListItemText
-                primary="Login"
-                primaryTypographyProps={{ fontSize: "0.8rem", color: "#ccc" }}
-              />
-            </ListItem>
-          </List>
-
-          <Divider sx={{ bgcolor: "#ccc", mt: 1 }} />
+            © {new Date().getFullYear()} FoodKart. All rights reserved.
+          </Typography>
 
           <Typography
             variant="caption"
             sx={{
-              color: "#ccc",
-              display: "flex",
-              justifyContent: "center",
-              mt: 1,
-              fontSize: 12,
+              color: "#FFBA08",
+              fontSize: "13px",
+              fontWeight: 600,
             }}
           >
-            &copy; 2025 Food Customer. All rights reserved.
+            Made with ❤️ for Food Lovers
           </Typography>
         </Box>
-      </Paper>
-    </>
+      </Container>
+    </Box>
   );
 };
 
