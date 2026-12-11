@@ -1,3 +1,5 @@
+
+import React from "react";
 import {
   AppBar,
   Badge,
@@ -5,187 +7,181 @@ import {
   IconButton,
   List,
   ListItem,
-  ListItemIcon,
   ListItemText,
   Toolbar,
   Typography,
+  Button,
 } from "@mui/material";
-import React from "react";
-import MenuIcon from "@mui/icons-material/Menu";
-import { useNavigate } from "react-router-dom";
-import HomeIcon from "@mui/icons-material/Home";
+
+import RestaurantIcon from "@mui/icons-material/Restaurant";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
-import ChromeReaderModeIcon from "@mui/icons-material/ChromeReaderMode";
-import PortraitIcon from "@mui/icons-material/Portrait";
-import FastfoodIcon from "@mui/icons-material/Fastfood";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import AnimationIcon from "@mui/icons-material/Animation";
+import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 const MyAppBar = () => {
-  let navigator = useNavigate();
+  const navigate = useNavigate();
 
   const { itemCount } = useSelector((state) => state.cart);
   const { isLogin } = useSelector((state) => state.user);
 
+  const navItems = [
+    { label: "Home", path: "/" },
+    { label: "Dishes", path: "/dishes" },
+    { label: "Order", path: "/order" },
+    ...(isLogin ? [{ label: "Profile", path: "/profile" }] : []),
+  ];
+
   return (
-    <Box>
-      <AppBar position="fixed" color="warning" sx={{ background: "#0B0B45" }}>
-        <Toolbar>
-          <IconButton>
-            
-              <AnimationIcon style={{ fontSize: "inherit", color: "#fff" }} />
-          </IconButton>
-          
-          <Typography variant="h5" sx={{ mr: 6, ml: 1, fontWeight: "bold" }}>
-            FoodKart
+    <AppBar
+      position="fixed"
+      elevation={3}
+      sx={{
+        background: "#FFF8F0",
+        color: "#3D2314",
+        borderBottom: "2px solid #F4D5B5",
+      }}
+    >
+      <Toolbar
+        sx={{
+          minHeight: "75px !important",
+          px: { xs: 2, md: 5 },
+          display: "flex",
+          justifyContent: "space-between",
+        }}
+      >
+        {/* Logo */}
+        <Box
+          onClick={() => navigate("/")}
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            cursor: "pointer",
+            gap: 1,
+          }}
+        >
+          <RestaurantIcon
+            sx={{
+              fontSize: 38,
+              color: "#E85D04",
+            }}
+          />
+
+          <Typography
+            variant="h5"
+            sx={{
+              fontWeight: 900,
+              color: "#D62828",
+              letterSpacing: "-1px",
+            }}
+          >
+            Food
+            <Box component="span" sx={{ color: "#E85D04" }}>
+              Kart
+            </Box>
           </Typography>
-          <List
-            sx={{
-              display: "flex",
-              cursor: "pointer",
-            }}
-          >
-            <ListItem
-              onClick={() => {
-                navigator("/");
-              }}
-              sx={{ "&:hover": { color: "#fff" } }}
-            >
-              {/* <ListItemIcon sx={{ minWidth: 34, color: "#D3D3D3", }}>
-                <HomeIcon />
-              </ListItemIcon> */}
-              <ListItemText
-                sx={{
-                  "&:hover": {
-                    color: "#fff",
-                  },
-                  color: "#D3D3D3",
-                }}
-              >
-                Home
-              </ListItemText>
-            </ListItem>
+        </Box>
 
+        {/* Navigation */}
+        <List
+          sx={{
+            display: { xs: "none", md: "flex" },
+            alignItems: "center",
+            gap: 1,
+            p: 0,
+          }}
+        >
+          {navItems.map((item) => (
             <ListItem
-              onClick={() => {
-                navigator("/dishes");
-              }}
+              key={item.label}
+              disablePadding
+              sx={{ width: "auto" }}
             >
-              {/* <ListItemIcon sx={{ minWidth: 36, color: "#D3D3D3" }}>
-                <FastfoodIcon />
-              </ListItemIcon> */}
-              <ListItemText
+              <Button
+                onClick={() => navigate(item.path)}
                 sx={{
-                  "&:hover": {
-                    color: "#fff",
-                  },
-                  color: "#D3D3D3",
-                }}
-              >
-                Dishes
-              </ListItemText>
-            </ListItem>
+                  color: "#59351F",
+                  fontWeight: 700,
+                  fontSize: "15px",
+                  px: 2,
+                  py: 1,
+                  borderRadius: "25px",
+                  textTransform: "none",
+                  transition: "0.3s",
 
-            {isLogin && (
-              <ListItem
-                onClick={() => {
-                  navigator("/cart");
+                  "&:hover": {
+                    backgroundColor: "#E85D04",
+                    color: "#fff",
+                    transform: "translateY(-2px)",
+                  },
                 }}
               >
-                {/* <ListItemIcon sx={{ minWidth: 36, color: "#D3D3D3" }}>
-                  <ShoppingCartIcon />
-                </ListItemIcon> */}
-                <Badge badgeContent={itemCount} color="error">
-                  <ListItemText
-                    sx={{
-                      "&:hover": {
-                        color: "#fff",
-                      },
-                      color: "#D3D3D3",
-                    }}
+                {item.label}
+              </Button>
+            </ListItem>
+          ))}
+
+          {/* Cart */}
+          {isLogin && (
+            <ListItem disablePadding sx={{ width: "auto" }}>
+              <Button
+                onClick={() => navigate("/cart")}
+                startIcon={
+                  <Badge
+                    badgeContent={itemCount}
+                    color="error"
+                    overlap="circular"
                   >
-                    Cart
-                  </ListItemText>
-                </Badge>
-              </ListItem>
-            )}
-
-            <ListItem
-              onClick={() => {
-                navigator("/order");
-              }}
-            >
-              {/* <ListItemIcon sx={{ minWidth: 36, color: "#D3D3D3" }}>
-                <ChromeReaderModeIcon />
-              </ListItemIcon> */}
-              <ListItemText
+                    <ShoppingCartIcon />
+                  </Badge>
+                }
                 sx={{
+                  color: "#59351F",
+                  fontWeight: 700,
+                  fontSize: "15px",
+                  px: 2,
+                  py: 1,
+                  borderRadius: "25px",
+                  textTransform: "none",
+
                   "&:hover": {
+                    backgroundColor: "#E85D04",
                     color: "#fff",
                   },
-                  color: "#D3D3D3",
                 }}
               >
-                Order
-              </ListItemText>
+                Cart
+              </Button>
             </ListItem>
+          )}
+        </List>
 
-            {isLogin && (
-              <ListItem
-                onClick={() => {
-                  navigator("/profile");
-                }}
-              >
-                {/* <ListItemIcon sx={{ minWidth: 37, color: "#D3D3D3" }}>
-                  <PortraitIcon />
-                </ListItemIcon> */}
-                <ListItemText
-                  sx={{
-                    "&:hover": {
-                      color: "#fff",
-                    },
-                    color: "#D3D3D3",
-                  }}
-                >
-                  Profile
-                </ListItemText>
-              </ListItem>
-            )}
-          </List>
-          <Box
-            sx={{
-              position: "absolute",
-              right: 0,
-              mr: 3,
-            }}
-          >
-            <ListItem
-              onClick={() => {
-                navigator("/login");
-              }}
-            >
-              <ListItemIcon sx={{ minWidth: 44, color: "#D3D3D3" }}>
-                <AccountCircleIcon />
-              </ListItemIcon>
-              <ListItemText
-                sx={{
-                  color: "#D3D3D3", // Light navy
-                  cursor: "pointer",
-                  textDecoration: "none",
-                  "&:hover": {
-                    color: "#fff",
-                    textDecoration: "underline",
-                  },
-                }}
-              >
-                Login
-              </ListItemText>
-            </ListItem>
-          </Box>
-        </Toolbar>
-      </AppBar>
-    </Box>
+        {/* Login */}
+        <Button
+          onClick={() => navigate(isLogin ? "/profile" : "/login")}
+          variant="contained"
+          startIcon={<AccountCircleIcon />}
+          sx={{
+            background: "#E85D04",
+            color: "#fff",
+            fontWeight: 700,
+            borderRadius: "25px",
+            px: 3,
+            py: 1,
+            textTransform: "none",
+            boxShadow: "0 4px 12px rgba(232,93,4,0.25)",
+
+            "&:hover": {
+              background: "#D62828",
+              boxShadow: "0 6px 16px rgba(214,40,40,0.3)",
+              transform: "translateY(-2px)",
+            },
+          }}
+        >
+          {isLogin ? "My Account" : "Login"}
+        </Button>
+      </Toolbar>
+    </AppBar>
   );
 };
 
