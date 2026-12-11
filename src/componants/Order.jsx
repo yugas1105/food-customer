@@ -106,7 +106,7 @@ const Order = () => {
     <Box
       sx={{
         minHeight: "100vh",
-        backgroundColor: "#FFF8F0",
+        backgroundColor: "#FFF",
         
         pt: { xs: 7, md: 12 },
         pb: 8,

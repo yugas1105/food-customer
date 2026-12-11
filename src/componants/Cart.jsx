@@ -202,38 +202,7 @@ const Cart = () => {
     >
       {cartItem.length > 0 ? (
         <>
-          {/* Page Heading - Only when cart has items */}
-          <Box sx={{ textAlign: "center", mb: 5 }}>
-            <ShoppingCartIcon
-              sx={{
-                fontSize: 45,
-                color: "#E85D04",
-                mb: 1,
-              }}
-            />
-
-            <Typography
-              variant="h4"
-              sx={{
-                fontWeight: 900,
-                color: "#59351F",
-                mb: 1,
-              }}
-            >
-              My Shopping Cart
-            </Typography>
-
-            <Typography
-              sx={{
-                color: "#8B6B58",
-                fontSize: "15px",
-              }}
-            >
-              Your favorite food is just one step away!
-            </Typography>
-          </Box>
-
-          {/* Cart Items and Order Summary */}
+                   {/* Cart Items and Order Summary */}
           <Grid container spacing={4}>
             {/* Cart Items */}
             <Grid item xs={12} md={8}>

@@ -170,8 +170,8 @@ const Home = () => {
                   color: "#fff",
                   display: "flex",
                   flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "center",
+                  justifyContent: "left",
+                  alignItems: "end",
                   textAlign: "center",
                   px: 2,
                 }}
