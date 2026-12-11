@@ -1,179 +1,494 @@
+import React from "react";
 import {
   Box,
   Button,
   Card,
-  CardActions,
   CardContent,
   CardMedia,
   Grid,
   Typography,
   Paper,
+  Stack,
+  Divider,
 } from "@mui/material";
+
+import {
+  Person,
+  LocationOn,
+  Phone,
+  ReceiptLong,
+  Cancel,
+  ShoppingBag,
+  ArrowBack,
+} from "@mui/icons-material";
+
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAlert } from "../custom/CustomAlert";
 import { PDFDownloadLink } from "@react-pdf/renderer";
-import BillPDF from "../template/BillPDF"; // assuming this is correct
+import BillPDF from "../template/BillPDF";
 import API from "../API";
 import getImageUrl from "../utils/getImageUrl";
 
-// import axios from "axios";
-
 const OrderDetails = () => {
-  const orderData = useLocation().state;
+  const location = useLocation();
+  const orderData = location.state;
+  const navigate = useNavigate();
   const { showAlert } = useAlert();
-  let navigator = useNavigate();
 
-  let deleteOrderReq = async (orderId) => {
+  const deleteOrderReq = async (orderId) => {
+    const confirmCancel = window.confirm(
+      "Are you sure you want to cancel this order?"
+    );
+
+    if (!confirmCancel) return;
+
     try {
-      let result = await API.delete(`/api/deleteorder`, {
+      await API.delete("/api/deleteorder", {
         data: { orderId },
       });
-      showAlert("Order Cancelled", "error");
-      navigator("/order");
+
+      showAlert("Order Cancelled Successfully", "success");
+      navigate("/order");
     } catch (error) {
-      console.log(error);
+      console.error("Error cancelling order:", error);
+      showAlert(
+        error.response?.data?.message || "Unable to cancel order",
+        "error"
+      );
     }
   };
 
-  return (
-    <Box sx={{ mt: 10, px: { xs: 2, sm: 4 } }}>
-      <Typography
-        variant="h4"
-        gutterBottom
-        textAlign="center"
-        fontWeight="bold"
+  if (!orderData) {
+    return (
+      <Box
+        sx={{
+          minHeight: "70vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: "#FFF8F0",
+          px: 2,
+        }}
       >
-        Order Details
-      </Typography>
-
-      <Grid container spacing={3}>
-        {/* Customer Info */}
-        <Grid item xs={12} md={5}>
-          <Paper
-            elevation={3}
-            sx={{
-              p: 3,
-              borderRadius: 3,
-              backgroundColor: "#f9f9f9",
-            }}
-          >
-            <Typography variant="h6" gutterBottom fontWeight="bold">
-              Customer Information
-            </Typography>
-            <Typography variant="body1" sx={{ mb: 1 }}>
-              <strong>Name:</strong> {orderData.customer?.name}
-            </Typography>
-            <Typography variant="body1" sx={{ mb: 1 }}>
-              <strong>Address:</strong> {orderData.customer?.address?.street},{" "}
-              {orderData.customer?.address?.city},{" "}
-              {orderData.customer?.address?.postalCode}
-            </Typography>
-            <Typography variant="body1" sx={{ mb: 1 }}>
-              <strong>Phone:</strong> {orderData.customer?.Phone}
-            </Typography>
-            <Typography variant="body1" sx={{ mb: 1 }}>
-              <strong>Status:</strong> {orderData.status}
-            </Typography>
-            <Typography variant="body1" sx={{ mb: 1 }}>
-              <strong>Total Price:</strong> ₹{orderData.totalPrice}
-            </Typography>
-          </Paper>
-        </Grid>
-
-        {/* Items */}
-        <Grid item xs={12} md={7}>
-          <Grid container spacing={2}>
-            {orderData.items?.map((dish, index) => (
-              <Grid item xs={12} key={index}>
-                <Card
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    px: 2,
-                    py: 1,
-                    borderRadius: 2,
-                    boxShadow: 2,
-                    backgroundColor: "#fff",
-                  }}
-                >
-                  <CardMedia
-                    component="img"
-                    // image={`http://localhost:5000/${dish.food.image}`}
-                    image={getImageUrl(dish.food.image)}
-                    alt={dish.food.foodname}
-                    sx={{
-                      width: 70,
-                      height: 70,
-                      borderRadius: "50%",
-                      mr: 2,
-                      objectFit: "cover",
-                    }}
-                  />
-                  <CardContent sx={{ p: 0 }}>
-                    <Typography variant="subtitle1" fontWeight="bold">
-                      {dish.food.foodname}
-                    </Typography>
-                    <Typography variant="body2">
-                      Quantity: {dish.quantity}
-                    </Typography>
-                    <Typography variant="body2">
-                      Price: ₹{dish.food.price}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
-        </Grid>
-      </Grid>
-
-      {/* Cancel Button */}
-      <Box sx={{ mt: 4, display: "flex", justifyContent: "flex-start" }}>
-        <PDFDownloadLink
-          document={<BillPDF order={orderData} />}
-          fileName={`Invoice_${orderData.customer.name}.pdf`}
-          style={{
-            textDecoration: "none",
+        <Paper
+          elevation={0}
+          sx={{
+            p: 4,
+            textAlign: "center",
+            borderRadius: 3,
+            border: "1px solid #F3E1D1",
           }}
         >
-          {({ loading }) => (
-            <Button
-              variant="text"
+          <Typography
+            variant="h5"
+            sx={{ color: "#59351F", fontWeight: 700, mb: 2 }}
+          >
+            Order Details Not Found
+          </Typography>
+
+          <Button
+            variant="contained"
+            onClick={() => navigate("/order")}
+            sx={{
+              background: "linear-gradient(135deg, #E85D04, #D62828)",
+              textTransform: "capitalize",
+            }}
+          >
+            Go to My Orders
+          </Button>
+        </Paper>
+      </Box>
+    );
+  }
+
+  const customer = orderData.customer || {};
+  const address = customer.address || {};
+
+  return (
+    <Box
+      sx={{
+        minHeight: "80vh",
+        backgroundColor: "#FFF8F0",
+        py: { xs: 4, md: 6 },
+        px: { xs: 2, sm: 4, md: 7 },
+      }}
+    >
+      <Box sx={{ maxWidth: 1200, mx: "auto" }}>
+        {/* Heading */}
+        <Box sx={{ textAlign: "center", mb: 4 }}>
+          <Box
+            sx={{
+              width: 65,
+              height: 65,
+              mx: "auto",
+              mb: 2,
+              borderRadius: "50%",
+              backgroundColor: "#FFF0E2",
+              color: "#E85D04",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <ReceiptLong sx={{ fontSize: 35 }} />
+          </Box>
+
+          <Typography
+            variant="h4"
+            sx={{
+              color: "#59351F",
+              fontWeight: 800,
+              fontFamily: "Poppins, sans-serif",
+            }}
+          >
+            Order Details
+          </Typography>
+
+          <Typography
+            variant="body2"
+            sx={{ color: "#8B6B58", mt: 1 }}
+          >
+            Here's a summary of your FoodKart order.
+          </Typography>
+        </Box>
+
+        <Grid container spacing={3}>
+          {/* Customer Information */}
+          <Grid item xs={12} md={5}>
+            <Paper
+              elevation={0}
               sx={{
-                height: "35px",
-                width: "150px",
-                fontSize: "13px",
-                background: "linear-gradient(to right, #1CB5E0, #000851)",
-                color: "#fff",
-                mr: 2,
+                p: { xs: 2.5, sm: 3 },
+                borderRadius: 3,
+                backgroundColor: "#fff",
+                border: "1px solid #F3E1D1",
+                boxShadow: "0 6px 20px rgba(89, 53, 31, 0.07)",
+              }}
+            >
+              <Stack
+                direction="row"
+                alignItems="center"
+                spacing={1.5}
+                mb={2.5}
+              >
+                <Person sx={{ color: "#E85D04", fontSize: 27 }} />
+
+                <Typography
+                  variant="h6"
+                  sx={{ color: "#59351F", fontWeight: 800 }}
+                >
+                  Customer Information
+                </Typography>
+              </Stack>
+
+              <Divider sx={{ borderColor: "#F3E1D1", mb: 2.5 }} />
+
+              <Box sx={{ mb: 2.5 }}>
+                <Typography
+                  variant="caption"
+                  sx={{ color: "#8B6B58", fontWeight: 600 }}
+                >
+                  CUSTOMER NAME
+                </Typography>
+
+                <Typography
+                  variant="body1"
+                  sx={{ color: "#59351F", fontWeight: 600 }}
+                >
+                  {customer.name || "Not available"}
+                </Typography>
+              </Box>
+
+              <Box sx={{ mb: 2.5 }}>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <LocationOn sx={{ color: "#E85D04", fontSize: 20 }} />
+
+                  <Typography
+                    variant="caption"
+                    sx={{ color: "#8B6B58", fontWeight: 600 }}
+                  >
+                    DELIVERY ADDRESS
+                  </Typography>
+                </Stack>
+
+                <Typography
+                  variant="body1"
+                  sx={{ color: "#59351F", fontWeight: 600, mt: 0.5 }}
+                >
+                  {[
+                    address.street,
+                    address.city,
+                    address.postalCode,
+                  ]
+                    .filter(Boolean)
+                    .join(", ") || "Not available"}
+                </Typography>
+              </Box>
+
+              <Box sx={{ mb: 2.5 }}>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Phone sx={{ color: "#E85D04", fontSize: 20 }} />
+
+                  <Typography
+                    variant="caption"
+                    sx={{ color: "#8B6B58", fontWeight: 600 }}
+                  >
+                    MOBILE NUMBER
+                  </Typography>
+                </Stack>
+
+                <Typography
+                  variant="body1"
+                  sx={{ color: "#59351F", fontWeight: 600, mt: 0.5 }}
+                >
+                  {customer.Phone || "Not available"}
+                </Typography>
+              </Box>
+
+              <Divider sx={{ borderColor: "#F3E1D1", mb: 2.5 }} />
+
+              <Box
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  backgroundColor: "#FFF8F0",
+                  mb: 2,
+                }}
+              >
+                <Typography
+                  variant="caption"
+                  sx={{ color: "#8B6B58", fontWeight: 600 }}
+                >
+                  ORDER STATUS
+                </Typography>
+
+                <Typography
+                  variant="h6"
+                  sx={{
+                    color: "#E85D04",
+                    fontWeight: 800,
+                    mt: 0.5,
+                  }}
+                >
+                  {orderData.status || "Unknown"}
+                </Typography>
+              </Box>
+
+              <Typography
+                variant="caption"
+                sx={{ color: "#8B6B58", fontWeight: 600 }}
+              >
+                TOTAL AMOUNT
+              </Typography>
+
+              <Typography
+                variant="h4"
+                sx={{
+                  color: "#E85D04",
+                  fontWeight: 800,
+                  mt: 0.5,
+                }}
+              >
+                ₹{orderData.totalPrice}
+              </Typography>
+            </Paper>
+          </Grid>
+
+          {/* Ordered Items */}
+          <Grid item xs={12} md={7}>
+            <Paper
+              elevation={0}
+              sx={{
+                p: { xs: 2, sm: 3 },
+                borderRadius: 3,
+                backgroundColor: "#fff",
+                border: "1px solid #F3E1D1",
+                boxShadow: "0 6px 20px rgba(89, 53, 31, 0.07)",
+              }}
+            >
+              <Stack
+                direction="row"
+                alignItems="center"
+                spacing={1.5}
+                mb={2.5}
+              >
+                <ShoppingBag sx={{ color: "#E85D04", fontSize: 27 }} />
+
+                <Typography
+                  variant="h6"
+                  sx={{ color: "#59351F", fontWeight: 800 }}
+                >
+                  Ordered Items
+                </Typography>
+              </Stack>
+
+              <Divider sx={{ borderColor: "#F3E1D1", mb: 2.5 }} />
+
+              <Stack spacing={2}>
+                {orderData.items?.map((dish, index) => (
+                  <Card
+                    key={dish._id || dish.food?._id || index}
+                    elevation={0}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      p: 1.5,
+                      borderRadius: 2.5,
+                      backgroundColor: "#FFF8F0",
+                      border: "1px solid #F3E1D1",
+                    }}
+                  >
+                    <CardMedia
+                      component="img"
+                      image={
+                        dish.food?.image
+                          ? getImageUrl(dish.food.image)
+                          : "/food-png-6.png"
+                      }
+                      alt={dish.food?.foodname || "Food item"}
+                      sx={{
+                        width: { xs: 75, sm: 90 },
+                        height: { xs: 75, sm: 90 },
+                        borderRadius: 2,
+                        objectFit: "cover",
+                        flexShrink: 0,
+                      }}
+                    />
+
+                    <CardContent
+                      sx={{
+                        flex: 1,
+                        minWidth: 0,
+                        p: "0 0 0 16px !important",
+                      }}
+                    >
+                      <Typography
+                        variant="subtitle1"
+                        sx={{
+                          color: "#59351F",
+                          fontWeight: 800,
+                          overflowWrap: "anywhere",
+                        }}
+                      >
+                        {dish.food?.foodname || "Food Item"}
+                      </Typography>
+
+                      <Typography
+                        variant="body2"
+                        sx={{ color: "#8B6B58", mt: 0.5 }}
+                      >
+                        Quantity: {dish.quantity}
+                      </Typography>
+
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          color: "#E85D04",
+                          fontWeight: 700,
+                          mt: 0.5,
+                        }}
+                      >
+                        ₹{dish.food?.price ?? 0} each
+                      </Typography>
+                    </CardContent>
+                  </Card>
+                ))}
+
+                {(!orderData.items || orderData.items.length === 0) && (
+                  <Typography color="text.secondary">
+                    No items found in this order.
+                  </Typography>
+                )}
+              </Stack>
+            </Paper>
+          </Grid>
+        </Grid>
+
+        {/* Action Buttons */}
+        <Box
+          sx={{
+            mt: 4,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: { xs: "stretch", sm: "center" },
+            flexDirection: { xs: "column", sm: "row" },
+            gap: 2,
+          }}
+        >
+          <Button
+            startIcon={<ArrowBack />}
+            onClick={() => navigate("/order")}
+            sx={{
+              color: "#8B6B58",
+              fontWeight: 700,
+              textTransform: "capitalize",
+              "&:hover": {
+                backgroundColor: "#FFF0E2",
+              },
+            }}
+          >
+            Back to Orders
+          </Button>
+
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={2}
+          >
+            <PDFDownloadLink
+              document={<BillPDF order={orderData} />}
+              fileName={`Invoice_${customer.name || "FoodKart"}.pdf`}
+              style={{ textDecoration: "none" }}
+            >
+              {({ loading }) => (
+                <Button
+                  fullWidth
+                  variant="contained"
+                  startIcon={<ReceiptLong />}
+                  disabled={loading}
+                  sx={{
+                    minWidth: 175,
+                    py: 1.2,
+                    borderRadius: 2,
+                    fontWeight: 700,
+                    textTransform: "capitalize",
+                    background:
+                      "linear-gradient(135deg, #E85D04, #D62828)",
+                    boxShadow: "0 5px 14px rgba(232, 93, 4, 0.2)",
+                    "&:hover": {
+                      background:
+                        "linear-gradient(135deg, #D62828, #A4161A)",
+                    },
+                  }}
+                >
+                  {loading ? "Generating..." : "Download Invoice"}
+                </Button>
+              )}
+            </PDFDownloadLink>
+
+            <Button
+              fullWidth
+              variant="outlined"
+              color="error"
+              startIcon={<Cancel />}
+              onClick={() => deleteOrderReq(orderData._id)}
+              sx={{
+                minWidth: 155,
+                py: 1.2,
+                borderRadius: 2,
+                fontWeight: 700,
                 textTransform: "capitalize",
+                borderColor: "#D62828",
+                color: "#D62828",
                 "&:hover": {
-                  background: "linear-gradient(to right, #1a91da, #000544)",
-                  boxShadow: "rgba(0, 0, 0, 0.35) 0px 5px 15px",
+                  backgroundColor: "#FFF0E2",
+                  borderColor: "#A4161A",
                 },
               }}
             >
-              {loading ? "Generating..." : "Download Invoice"}
+              Cancel Order
             </Button>
-          )}
-        </PDFDownloadLink>
-
-        <Button
-          onClick={() => deleteOrderReq(orderData._id)}
-          variant="contained"
-          color="error"
-          sx={{
-            px: 3,
-            fontSize: 13,
-            borderRadius: 2,
-            transition: "0.3s ease",
-            "&:hover": {
-              transform: "scale(1.05)",
-            },
-          }}
-        >
-          Cancel Order
-        </Button>
+          </Stack>
+        </Box>
       </Box>
     </Box>
   );

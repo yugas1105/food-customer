@@ -1,191 +1,393 @@
-import { Box, Button, Grid, Typography, Paper } from "@mui/material";
-import axios from "axios";
 import React, { useEffect, useState } from "react";
+import {
+  Box,
+  Button,
+  Grid,
+  Typography,
+  Paper,
+  Stack,
+  CircularProgress,
+} from "@mui/material";
+import {
+  CheckCircle,
+  HourglassEmpty,
+  LocalDining,
+  LocalShipping,
+  ShoppingBag,
+  Restaurant,
+} from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-
-// Icons
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
-import LocalDiningIcon from "@mui/icons-material/LocalDining";
-import LocalShippingIcon from "@mui/icons-material/LocalShipping";
 import API from "../API";
 
 const Order = () => {
   const navigate = useNavigate();
+
   const [allOrdersData, setAllOrdersData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const { userData } = useSelector((state) => state.user);
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const result = await API.post(
-          "/api/fetchordersbycustomer",
-          {
-            customerId: userData._id,
-          }
+        setLoading(true);
+        setError("");
+
+        const result = await API.post("/api/fetchordersbycustomer", {
+          customerId: userData._id,
+        });
+
+        setAllOrdersData(
+          Array.isArray(result.data) ? result.data : []
         );
-        setAllOrdersData(result.data);
       } catch (error) {
-        console.log(error);
+        console.error("Error fetching orders:", error);
+        setError("Unable to load your orders. Please try again.");
+      } finally {
+        setLoading(false);
       }
     };
 
     if (userData?._id) {
       fetchOrders();
+    } else {
+      setAllOrdersData([]);
+      setLoading(false);
     }
-  }, [userData]);
+  }, [userData?._id]);
 
-  // Style handler by status
   const getStatusStyles = (status) => {
     switch (status) {
       case "Delivered":
         return {
-          icon: <CheckCircleIcon color="success" />,
-          color: "green",
-          background: "#e8f5e9",
-          border: "green",
-          button: {
-            bg: "linear-gradient(to right, #4caf50, #087f23)",
-            hover: "linear-gradient(to right, #388e3c, #065f1f)",
-            shadow: "rgba(76, 175, 80, 0.6)",
-          },
+          icon: <CheckCircle />,
+          color: "#2E7D32",
+          background: "#E8F5E9",
+          label: "Delivered",
         };
+
       case "Pending":
         return {
-          icon: <HourglassEmptyIcon color="warning" />,
-          color: "orange",
-          background: "#fff3e0",
-          border: "orange",
-          button: {
-            bg: "linear-gradient(to right, #ff9800, #e65100)",
-            hover: "linear-gradient(to right, #fb8c00, #dd2c00)",
-            shadow: "rgba(255, 152, 0, 0.6)",
-          },
+          icon: <HourglassEmpty />,
+          color: "#E65100",
+          background: "#FFF3E0",
+          label: "Pending",
         };
+
       case "Preparing":
         return {
-          icon: <LocalDiningIcon sx={{ color: "#6a1b9a" }} />,
-          color: "#6a1b9a",
-          background: "#f3e5f5",
-          border: "#6a1b9a",
-          button: {
-            bg: "linear-gradient(to right, #ab47bc, #6a1b9a)",
-            hover: "linear-gradient(to right, #9c27b0, #4a148c)",
-            shadow: "rgba(186, 104, 200, 0.5)",
-          },
+          icon: <LocalDining />,
+          color: "#8E4B20",
+          background: "#FFF0E2",
+          label: "Preparing",
         };
+
       case "Dispatched":
         return {
-          icon: <LocalShippingIcon sx={{ color: "#0288d1" }} />,
-          color: "#0288d1",
-          background: "#e1f5fe",
-          border: "#0288d1",
-          button: {
-            bg: "linear-gradient(to right, #29b6f6, #0288d1)",
-            hover: "linear-gradient(to right, #039be5, #01579b)",
-            shadow: "rgba(2, 136, 209, 0.5)",
-          },
+          icon: <LocalShipping />,
+          color: "#0277BD",
+          background: "#E1F5FE",
+          label: "Dispatched",
         };
+
       default:
         return {
-          icon: null,
-          color: "gray",
-          background: "#eeeeee",
-          border: "gray",
-          button: {
-            bg: "#9e9e9e",
-            hover: "#757575",
-            shadow: "rgba(158, 158, 158, 0.5)",
-          },
+          icon: <ShoppingBag />,
+          color: "#8B6B58",
+          background: "#F5EDE6",
+          label: status || "Unknown",
         };
     }
   };
 
   return (
-    <Box sx={{ mt: 10, px: { xs: 2, sm: 4 } }}>
-      <Typography variant="h6" gutterBottom>
-        Welcome, <strong>{userData?.name}</strong>
-      </Typography>
-
-      <Typography variant="h4" gutterBottom fontWeight="bold">
-        Your Orders
-      </Typography>
-
-      {allOrdersData.length === 0 ? (
-        <Typography variant="body1" color="text.secondary" mt={2}>
-          You have not placed any orders yet.
+    <Box
+      sx={{
+        minHeight: "80vh",
+        backgroundColor: "#FFF8F0",
+        pt: { xs: 5, md: 7 },
+        pb: 8,
+        px: { xs: 2, sm: 4, md: 7 },
+      }}
+    >
+      <Box sx={{ maxWidth: 1250, mx: "auto" }}>
+        <Typography
+          variant="subtitle1"
+          sx={{
+            color: "#8B6B58",
+            fontWeight: 600,
+            mb: 1,
+          }}
+        >
+          Welcome back,{" "}
+          <Box component="span" sx={{ color: "#E85D04" }}>
+            {userData?.name || "Food Lover"}
+          </Box>
         </Typography>
-      ) : (
-        <Grid container spacing={3}>
-          {allOrdersData.map((order, index) => {
-            const styles = getStatusStyles(order.status);
 
-            return (
-              <Grid item xs={12} sm={6} md={4} key={order._id}>
-                <Box sx={{ p: 3 }}>
+        <Typography
+          variant="h4"
+          sx={{
+            color: "#59351F",
+            fontWeight: 800,
+            fontFamily: "Poppins, sans-serif",
+            mb: 1,
+          }}
+        >
+          My Orders
+        </Typography>
+
+        <Typography
+          variant="body1"
+          sx={{ color: "#8B6B58", mb: 4 }}
+        >
+          Track your delicious orders and check their delivery status.
+        </Typography>
+
+        {loading ? (
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              py: 8,
+            }}
+          >
+            <CircularProgress sx={{ color: "#E85D04" }} />
+          </Box>
+        ) : error ? (
+          <Paper
+            elevation={0}
+            sx={{
+              p: 4,
+              textAlign: "center",
+              borderRadius: 3,
+              border: "1px solid #F3E1D1",
+              backgroundColor: "#fff",
+            }}
+          >
+            <Typography sx={{ color: "#D62828", mb: 2 }}>
+              {error}
+            </Typography>
+
+            <Button
+              variant="contained"
+              onClick={() => window.location.reload()}
+              sx={{
+                background: "linear-gradient(135deg, #E85D04, #D62828)",
+                textTransform: "capitalize",
+              }}
+            >
+              Try Again
+            </Button>
+          </Paper>
+        ) : allOrdersData.length === 0 ? (
+          <Paper
+            elevation={0}
+            sx={{
+              py: 7,
+              px: 3,
+              textAlign: "center",
+              borderRadius: 4,
+              border: "1px solid #F3E1D1",
+              backgroundColor: "#fff",
+              boxShadow: "0 8px 25px rgba(89, 53, 31, 0.06)",
+            }}
+          >
+            <Box
+              sx={{
+                width: 90,
+                height: 90,
+                borderRadius: "50%",
+                backgroundColor: "#FFF0E2",
+                color: "#E85D04",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                mx: "auto",
+                mb: 2,
+              }}
+            >
+              <ShoppingBag sx={{ fontSize: 48 }} />
+            </Box>
+
+            <Typography
+              variant="h5"
+              sx={{ color: "#59351F", fontWeight: 800, mb: 1 }}
+            >
+              No Orders Yet!
+            </Typography>
+
+            <Typography
+              variant="body1"
+              sx={{ color: "#8B6B58", mb: 3 }}
+            >
+              You haven't placed any orders. Explore our delicious menu
+              and order your favorite food.
+            </Typography>
+
+            <Button
+              variant="contained"
+              startIcon={<Restaurant />}
+              onClick={() => navigate("/dishes")}
+              sx={{
+                px: 4,
+                py: 1.2,
+                borderRadius: 2,
+                fontWeight: 700,
+                textTransform: "capitalize",
+                background: "linear-gradient(135deg, #E85D04, #D62828)",
+                "&:hover": {
+                  background: "linear-gradient(135deg, #D62828, #A4161A)",
+                },
+              }}
+            >
+              Explore Dishes
+            </Button>
+          </Paper>
+        ) : (
+          <Grid container spacing={3}>
+            {allOrdersData.map((order, index) => {
+              const styles = getStatusStyles(order.status);
+
+              return (
+                <Grid item xs={12} sm={6} md={4} key={order._id}>
                   <Paper
-                    elevation={4}
+                    elevation={0}
                     sx={{
+                      height: "100%",
                       p: 3,
                       borderRadius: 3,
-                      backgroundColor: styles.background,
-                      borderLeft: `6px solid ${styles.border}`,
+                      backgroundColor: "#fff",
+                      border: "1px solid #F3E1D1",
+                      boxShadow: "0 6px 20px rgba(89, 53, 31, 0.07)",
                       transition: "all 0.3s ease",
                       "&:hover": {
-                        transform: "translateY(-4px)",
-                        boxShadow: `0 0 10px ${styles.button.shadow}`,
+                        transform: "translateY(-5px)",
+                        boxShadow: "0 12px 28px rgba(89, 53, 31, 0.13)",
                       },
                     }}
                   >
-                    <Typography variant="h6" fontWeight="bold">
-                      Order #{index + 1}
+                    <Stack
+                      direction="row"
+                      alignItems="center"
+                      justifyContent="space-between"
+                      mb={2}
+                    >
+                      <Box
+                        sx={{
+                          width: 45,
+                          height: 45,
+                          borderRadius: 2,
+                          backgroundColor: "#FFF0E2",
+                          color: "#E85D04",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <ShoppingBag />
+                      </Box>
+
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          color: "#8B6B58",
+                          fontWeight: 600,
+                        }}
+                      >
+                        ORDER #{index + 1}
+                      </Typography>
+                    </Stack>
+
+                    <Typography
+                      variant="h6"
+                      sx={{
+                        color: "#59351F",
+                        fontWeight: 800,
+                        mb: 2,
+                      }}
+                    >
+                      Your Food Order
                     </Typography>
 
-                    <Box display="flex" alignItems="center" mt={1} gap={1}>
+                    <Box
+                      sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 1,
+                        px: 1.5,
+                        py: 0.8,
+                        borderRadius: 2,
+                        backgroundColor: styles.background,
+                        color: styles.color,
+                        mb: 2,
+                      }}
+                    >
                       {styles.icon}
-                      <Typography variant="body2">
-                        Status:{" "}
-                        <strong style={{ color: styles.color }}>
-                          {order.status}
-                        </strong>
+                      <Typography
+                        variant="body2"
+                        sx={{ fontWeight: 700 }}
+                      >
+                        {styles.label}
                       </Typography>
                     </Box>
 
-                    <Typography variant="body2" mt={1}>
-                      Total Price: ₹{order.totalPrice}
-                    </Typography>
+                    <Box
+                      sx={{
+                        p: 2,
+                        borderRadius: 2,
+                        backgroundColor: "#FFF8F0",
+                        mb: 2.5,
+                      }}
+                    >
+                      <Typography
+                        variant="caption"
+                        sx={{ color: "#8B6B58" }}
+                      >
+                        Total Amount
+                      </Typography>
+
+                      <Typography
+                        variant="h5"
+                        sx={{
+                          color: "#E85D04",
+                          fontWeight: 800,
+                        }}
+                      >
+                        ₹{order.totalPrice}
+                      </Typography>
+                    </Box>
 
                     <Button
-                      variant="contained"
                       fullWidth
+                      variant="contained"
                       onClick={() =>
                         navigate("/orderdetails", { state: order })
                       }
                       sx={{
-                        mt: 3,
-                        height: "40px",
-                        fontSize: "14px",
-                        fontWeight: "bold",
-                        textTransform: "capitalize",
-                        color: "#fff",
-                        background: styles.button.bg,
+                        py: 1.2,
                         borderRadius: 2,
+                        fontWeight: 700,
+                        textTransform: "capitalize",
+                        background:
+                          "linear-gradient(135deg, #E85D04, #D62828)",
                         "&:hover": {
-                          background: styles.button.hover,
-                          boxShadow: `0 0 10px ${styles.button.shadow}`,
+                          background:
+                            "linear-gradient(135deg, #D62828, #A4161A)",
                         },
                       }}
                     >
-                      View Details
+                      View Order Details
                     </Button>
                   </Paper>
-                </Box>
-              </Grid>
-            );
-          })}
-        </Grid>
-      )}
+                </Grid>
+              );
+            })}
+          </Grid>
+        )}
+      </Box>
     </Box>
   );
 };

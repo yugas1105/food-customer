@@ -127,6 +127,7 @@ const Home = () => {
           mt: 3.5,
           overflow: "hidden", // hides scroll bar
           position: "relative",
+          backgroundColor:"rgb(249, 249, 249)"
         }}
       >
         {/* Carousel */}
@@ -165,7 +166,7 @@ const Home = () => {
                   left: 0,
                   width: "100%",
                   height: "100%",
-                  backgroundColor: "rgba(0, 0, 0, 0.1)",
+                  // backgroundColor: "rgba(0, 0, 0, 0)",
                   color: "#fff",
                   display: "flex",
                   flexDirection: "column",
