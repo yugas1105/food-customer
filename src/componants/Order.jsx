@@ -113,39 +113,7 @@ const Order = () => {
       }}
     >
       <Box sx={{ maxWidth: 1250, mx: "auto" }}>
-        <Typography
-          variant="subtitle1"
-          sx={{
-            color: "#8B6B58",
-            fontWeight: 600,
-            mb: 1,
-          }}
-        >
-          Welcome back,{" "}
-          <Box component="span" sx={{ color: "#E85D04" }}>
-            {userData?.name || "Food Lover"}
-          </Box>
-        </Typography>
-
-        <Typography
-          variant="h4"
-          sx={{
-            color: "#59351F",
-            fontWeight: 800,
-            fontFamily: "Poppins, sans-serif",
-            mb: 1,
-          }}
-        >
-          My Orders
-        </Typography>
-
-        <Typography
-          variant="body1"
-          sx={{ color: "#8B6B58", mb: 4 }}
-        >
-          Track your delicious orders and check their delivery status.
-        </Typography>
-
+          
         {loading ? (
           <Box
             sx={{

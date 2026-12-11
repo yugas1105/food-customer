@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   Box,
@@ -8,14 +9,15 @@ import {
   Divider,
   Stack,
 } from "@mui/material";
+
 import {
   Person,
   Email,
   LocationOn,
   Phone,
   Logout,
-  Restaurant,
 } from "@mui/icons-material";
+
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { logoutUser } from "./reduxwork/UserSlice";
@@ -62,10 +64,14 @@ const Profile = () => {
   return (
     <Box
       sx={{
-        minHeight: "80vh",
+        height: "calc(100vh - 75px)",
+        minHeight: 0,
+        boxSizing: "border-box",
+        overflow: "hidden",
         backgroundColor: "#FFF8F0",
-        py: { xs: 5, md: 8 },
         px: 2,
+        pt: "85px",
+        pb: 1,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -75,32 +81,32 @@ const Profile = () => {
         elevation={0}
         sx={{
           width: "100%",
-          maxWidth: 550,
-          p: { xs: 3, sm: 4 },
-          borderRadius: 4,
+          maxWidth: 500,
+          p: { xs: 2, sm: 2.5 },
+          borderRadius: 3,
           backgroundColor: "#fff",
           border: "1px solid #F3E1D1",
-          boxShadow: "0 12px 35px rgba(89, 53, 31, 0.10)",
+          boxShadow: "0 8px 25px rgba(89, 53, 31, 0.10)",
         }}
       >
-        <Stack alignItems="center" spacing={1}>
+        {/* Profile Header */}
+        <Stack alignItems="center" spacing={0.5}>
           <Avatar
             sx={{
-              width: 85,
-              height: 85,
+              width: 65,
+              height: 65,
               bgcolor: "#FFF0E2",
               color: "#E85D04",
             }}
           >
-            <Person sx={{ fontSize: 48 }} />
+            <Person sx={{ fontSize: 38 }} />
           </Avatar>
 
           <Typography
-            variant="h4"
+            variant="h5"
             sx={{
               color: "#59351F",
               fontWeight: 800,
-              fontFamily: "Poppins, sans-serif",
             }}
           >
             My Profile
@@ -108,31 +114,38 @@ const Profile = () => {
 
           <Typography
             variant="body2"
-            sx={{ color: "#8B6B58", textAlign: "center" }}
+            sx={{
+              color: "#8B6B58",
+              textAlign: "center",
+              fontSize: 13,
+            }}
           >
             Manage your FoodKart account information
           </Typography>
         </Stack>
 
-        <Divider sx={{ my: 3, borderColor: "#F3E1D1" }} />
+        <Divider sx={{ my: 2, borderColor: "#F3E1D1" }} />
 
-        <Stack spacing={2.5}>
+        {/* Profile Details */}
+        <Stack spacing={1.5}>
           {profileDetails.map((detail) => (
             <Box
               key={detail.label}
               sx={{
                 display: "flex",
-                alignItems: "flex-start",
-                gap: 2,
-                p: 2,
-                borderRadius: 2.5,
+                alignItems: "center",
+                gap: 1.5,
+                p: 1.5,
+                borderRadius: 2,
                 backgroundColor: "#FFF8F0",
+                minHeight: 55,
+                boxSizing: "border-box",
               }}
             >
               <Box
                 sx={{
-                  width: 42,
-                  height: 42,
+                  width: 38,
+                  height: 38,
                   flexShrink: 0,
                   borderRadius: 2,
                   display: "flex",
@@ -145,25 +158,26 @@ const Profile = () => {
                 {detail.icon}
               </Box>
 
-              <Box sx={{ minWidth: 0 }}>
+              <Box sx={{ minWidth: 0, flex: 1 }}>
                 <Typography
                   variant="caption"
                   sx={{
                     color: "#8B6B58",
                     fontWeight: 600,
                     display: "block",
-                    mb: 0.3,
+                    lineHeight: 1.3,
                   }}
                 >
                   {detail.label}
                 </Typography>
 
                 <Typography
-                  variant="body1"
+                  variant="body2"
                   sx={{
                     color: "#59351F",
-                    fontWeight: 600,
+                    fontWeight: 700,
                     overflowWrap: "anywhere",
+                    lineHeight: 1.4,
                   }}
                 >
                   {detail.value}
@@ -173,23 +187,24 @@ const Profile = () => {
           ))}
         </Stack>
 
+        {/* Logout */}
         <Button
           fullWidth
           variant="contained"
           startIcon={<Logout />}
           onClick={handleLogout}
           sx={{
-            mt: 4,
-            py: 1.4,
-            borderRadius: 2.5,
-            fontSize: 15,
+            mt: 2.5,
+            py: 1.2,
+            borderRadius: 2,
+            fontSize: 14,
             fontWeight: 700,
-            textTransform: "capitalize",
+            textTransform: "none",
             background: "linear-gradient(135deg, #E85D04, #D62828)",
-            boxShadow: "0 5px 14px rgba(232, 93, 4, 0.25)",
+            boxShadow: "0 4px 12px rgba(232, 93, 4, 0.2)",
+
             "&:hover": {
               background: "linear-gradient(135deg, #D62828, #A4161A)",
-              boxShadow: "0 7px 18px rgba(214, 40, 40, 0.3)",
             },
           }}
         >
