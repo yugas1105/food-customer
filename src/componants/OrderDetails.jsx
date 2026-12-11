@@ -73,9 +73,9 @@ const OrderDetails = () => {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          backgroundColor: "#FFF8F0",
+          backgroundColor: "#FFF",
           px: 2,
-          pt: 10,
+          pt: 12,
         }}
       >
         <Paper
@@ -137,48 +137,15 @@ const OrderDetails = () => {
     <Box
       sx={{
         minHeight: "100vh",
-        backgroundColor: "#FFF8F0",
-        pt: { xs: 11, md: 13 },
+        backgroundColor: "#FFF",
+        pt: { xs: 11, md: 12 },
         pb: 6,
         px: { xs: 2, sm: 3, md: 5 },
       }}
     >
       <Box sx={{ maxWidth: 1200, mx: "auto" }}>
 
-        {/* Page Heading */}
-        <Box sx={{ textAlign: "center", mb: 5 }}>
-          <Box
-            sx={{
-              display: "inline-flex",
-              justifyContent: "center",
-              alignItems: "center",
-              width: 65,
-              height: 65,
-              borderRadius: "50%",
-              backgroundColor: "#FFE9D5",
-              mb: 2,
-            }}
-          >
-            <ReceiptLong sx={{ fontSize: 35, color: "#E85D04" }} />
-          </Box>
-
-          <Typography
-            variant="h4"
-            sx={{
-              fontWeight: 900,
-              color: "#59351F",
-              mb: 1,
-            }}
-          >
-            Order Details
-          </Typography>
-
-          <Typography sx={{ color: "#8B6B58", fontSize: 15 }}>
-            View your order information and purchased food items.
-          </Typography>
-        </Box>
-
-        {/* Order Information Cards */}
+               {/* Order Information Cards */}
         <Grid container spacing={3} alignItems="stretch">
 
           {/* Customer Information */}
