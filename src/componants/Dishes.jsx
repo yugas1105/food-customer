@@ -275,7 +275,7 @@ const Dishes = () => {
                   />
                 </Box>
                 {/* Category Label */}
-                <Box sx={{ mb: 1 }}>
+                <Box>
                   <Typography
                     component="span"
                     sx={{

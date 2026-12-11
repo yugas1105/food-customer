@@ -124,7 +124,7 @@ const Home = () => {
         sx={{
           maxWidth: "100%",
           flexGrow: 1,
-          mt: 3.5,
+          mt: 4,
           overflow: "hidden", // hides scroll bar
           position: "relative",
           backgroundColor: "rgb(249, 249, 249)",
@@ -153,7 +153,7 @@ const Home = () => {
                 src={step.imgPath}
                 alt={step.label}
                 sx={{
-                  height: 560,
+                  height: 564,
                   width: "100%",
                   objectFit: "cover",
                   display: "block",
@@ -169,9 +169,9 @@ const Home = () => {
                   color: "#fff",
                   display: "flex",
                   flexDirection: "column",
-                  justifyContent: "flex-start",
+                  justifyContent: "center",
                   alignItems: "flex-start",
-                  textAlign: "left",
+                  textAlign: "center",
                   px: 3,
                   pb: 3,
                   boxSizing: "border-box",
@@ -231,10 +231,44 @@ const Home = () => {
           alignItems: "center",
         }}
       >
-        <Typography variant="h4" sx={{ mt: 9 }}>
-          Specially made for you!!!
-        </Typography>
+        <Box sx={{ mt: 9, mb: 4 }}>
+          <Typography
+            variant="h4"
+            sx={{
+              fontWeight: 900,
+              fontSize: { xs: "1.8rem", sm: "2.5rem" },
+              letterSpacing: "-1px",
+              background: "linear-gradient(90deg, #E85D04, #D62828)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              display: "inline-block",
+            }}
+          >
+            Specially Made for You!
+            <span style={{ WebkitTextFillColor: "#E85D04" }}> ✨</span>
+          </Typography>
 
+          <Box
+            sx={{
+              width: 75,
+              height: 4,
+              borderRadius: 5,
+              background: "linear-gradient(90deg, #E85D04, #D62828)",
+              mt: 1.2,
+              mb: 1.5,
+            }}
+          />
+
+          <Typography
+            variant="body1"
+            sx={{
+              color: "#8B6B58",
+              fontSize: { xs: "0.9rem", sm: "1rem" },
+            }}
+          >
+            Handpicked delights, just for your taste.
+          </Typography>
+        </Box>
         <Grid
           container
           spacing={2}
