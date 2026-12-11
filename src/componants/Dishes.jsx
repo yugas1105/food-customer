@@ -170,7 +170,7 @@ const Dishes = () => {
       <Box
         sx={{
           minHeight: "100vh",
-          backgroundColor: "#FFF8F0",
+          backgroundColor: "rgb(249, 249, 249)",
           pt: 12,
           pb: 6,
           px: { xs: 2, md: 4 },

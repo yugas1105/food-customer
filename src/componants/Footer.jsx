@@ -67,7 +67,6 @@ const Footer = () => {
         background:
           "linear-gradient(135deg, #3D2314 0%, #59351F 55%, #7A321C 100%)",
         color: "#FFF8F0",
-        mt: 5,
         pt: 5,
         pb: 2,
       }}
