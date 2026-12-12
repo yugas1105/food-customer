@@ -38,7 +38,7 @@ const Login = () => {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          backgroundColor: "#FFF8F0",
+          backgroundColor: "#FFF",
           boxSizing: "border-box",
         }}
       >
@@ -65,7 +65,7 @@ const Login = () => {
             }}
           >
             {/* Login Icon */}
-            <Box
+            {/* <Box
               sx={{
                 width: 75,
                 height: 75,
@@ -80,7 +80,7 @@ const Login = () => {
               }}
             >
               <RestaurantIcon sx={{ fontSize: 42 }} />
-            </Box>
+            </Box> */}
 
             {/* Heading */}
             <Typography
