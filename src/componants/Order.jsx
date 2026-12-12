@@ -18,7 +18,7 @@ import {
 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import API from "../API";
+import API from "../API.js";
 
 const Order = () => {
   const navigate = useNavigate();

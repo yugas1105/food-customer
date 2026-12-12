@@ -26,7 +26,7 @@ import {
 } from "@mui/icons-material";
 
 import { useLocation, useNavigate } from "react-router-dom";
-import API from "../API";
+import API from "../API.js";
 
 const OrderDetails = () => {
   const location = useLocation();
