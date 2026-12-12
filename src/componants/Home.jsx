@@ -159,31 +159,45 @@ const Home = () => {
                   display: "block",
                 }}
               />
+
               <Box
                 sx={{
                   position: "absolute",
-                  top: 0,
-                  left: 0,
-                  width: "100%",
-                  height: "100%",
+                  inset: 0,
                   color: "#fff",
                   display: "flex",
                   flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "flex-end",
+                  justifyContent: "flex-end",
+                  alignItems: "flex-start",
                   textAlign: "center",
-                  px: 3,
-                  pb: 3,
+                  px: 4,
+                  pb: 5,
                   boxSizing: "border-box",
+                  background:
+                    "linear-gradient(to top, rgba(0,0,0,0.65), transparent 60%)",
                 }}
               >
-                <Typography variant="h3" sx={{ fontWeight: "bold" }}>
-                  {step.title}
-                </Typography>
+                <Box sx={{ width: "100%" }}>
+                  <Typography
+                    variant="h3"
+                    sx={{
+                      fontWeight: 900,
+                      textShadow: "2px 2px 8px rgba(0,0,0,0.5)",
+                    }}
+                  >
+                    {step.title}
+                  </Typography>
 
-                <Typography variant="subtitle1" sx={{ mt: 1 }}>
-                  {step.caption}
-                </Typography>
+                  <Typography
+                    variant="subtitle1"
+                    sx={{
+                      mt: 1,
+                      textShadow: "1px 1px 5px rgba(0,0,0,0.6)",
+                    }}
+                  >
+                    {step.caption}
+                  </Typography>
+                </Box>
               </Box>
             </Box>
           ))}
@@ -611,7 +625,7 @@ const Home = () => {
             Our most loved dishes, picked just for you!
           </Typography>
         </Box>
-        
+
         <List sx={{ width: "100%", maxWidth: 800, mx: "auto" }}>
           {topDishes.map((dish, index) => (
             <React.Fragment key={index}>

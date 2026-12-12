@@ -297,7 +297,7 @@ const Dishes = () => {
                 </Box>
                 
                 {/* Food Details */}
-                <CardContent sx={{ flexGrow: 1, p: 2.2 }}>
+                <CardContent sx={{ flexGrow: 1, p: 2.2,pt:0 }}>
                   <Typography
                     variant="h6"
                     sx={{
@@ -315,7 +315,7 @@ const Dishes = () => {
                       color: "#8B817A",
                       fontSize: "13px",
                       lineHeight: 1.6,
-                      mb: 2,
+                      
                       display: "-webkit-box",
                       WebkitLineClamp: 2,
                       WebkitBoxOrient: "vertical",
