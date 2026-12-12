@@ -1,7 +1,6 @@
 import { Box, Button, Divider, TextField, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useAlert } from "../custom/CustomAlert";
-import RestaurantIcon from "@mui/icons-material/Restaurant";
 import API from "../API";
 
 const Register = () => {

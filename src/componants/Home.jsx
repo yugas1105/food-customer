@@ -1,3 +1,6 @@
+
+import React, { useEffect, useState } from "react";
+
 import {
   Avatar,
   Box,
@@ -11,27 +14,34 @@ import {
   ListItemAvatar,
   ListItemText,
   Typography,
+  Container,
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+
 import SwipeableViews from "react-swipeable-views";
 import { autoPlay } from "react-swipeable-views-utils";
-import { KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
+
+import {
+  KeyboardArrowLeft,
+  KeyboardArrowRight,
+  AddShoppingCart,
+} from "@mui/icons-material";
+
 import food1 from "../assets/foodpics/food1.jpg";
 import food2 from "../assets/foodpics/food2.jpg";
 import food3 from "../assets/foodpics/food3.jpg";
 import food4 from "../assets/foodpics/food4.jpg";
 import food5 from "../assets/foodpics/food5.jpg";
+
 import dessert from "../assets/foodpics/dessert.png";
 import juice from "../assets/foodpics/Juice1.png";
 import pasta from "../assets/foodpics/pasta2.png";
 import burgur from "../assets/foodpics/burgur-removebg-preview.png";
 import newsticker from "../assets/foodpics/newsticker.png";
-import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
+
 import { useNavigate } from "react-router-dom";
-import Footer from "./Footer";
-// import axios from "axios";
 import { useDispatch } from "react-redux";
 import { addItem } from "./reduxwork/CartSlice";
+
 import API from "../API";
 import getImageUrl from "../utils/getImageUrl";
 
@@ -70,41 +80,68 @@ const images = [
   },
 ];
 
+const categories = [
+  {
+    title: "Appetizer",
+    description: "Tasty starters to awaken your appetite.",
+    image: pasta,
+    category: "appetizer",
+  },
+  {
+    title: "Main Course",
+    description: "Hearty and tasty dishes to satisfy your hunger.",
+    image: burgur,
+    category: "main-course",
+  },
+  {
+    title: "Beverage",
+    description: "Refreshing drinks to complement every dish.",
+    image: juice,
+    category: "beverage",
+  },
+  {
+    title: "Dessert",
+    description: "Sweet treats to finish every meal.",
+    image: dessert,
+    category: "dessert",
+  },
+];
+
 const Home = () => {
   const [activeStep, setActiveStep] = useState(0);
-  const maxSteps = images.length;
   const [recentDish, setrecentDish] = useState([]);
   const [topDishes, settopDishes] = useState([]);
-  let navigator = useNavigate();
-  let dispatcher = useDispatch();
+
+  const maxSteps = images.length;
+
+  const navigator = useNavigate();
+  const dispatcher = useDispatch();
 
   useEffect(() => {
-    let fetchRecentDish = async () => {
+    const fetchRecentDish = async () => {
       try {
-        let result = await API.get("/api/fetchrecent");
-        console.log("DATA", result.data.data);
-        setrecentDish(result.data.data);
+        const result = await API.get("/api/fetchrecent");
+        setrecentDish(result.data.data || []);
       } catch (error) {
         console.log(error);
       }
     };
+
     fetchRecentDish();
   }, []);
 
   useEffect(() => {
-    let fetchTopDish = async () => {
+    const fetchTopDish = async () => {
       try {
-        let result = await API.get("/api/fetchtopdishes");
-        console.log("DATA", result.data);
-        settopDishes(result.data);
+        const result = await API.get("/api/fetchtopdishes");
+        settopDishes(result.data || []);
       } catch (error) {
         console.log(error);
       }
     };
+
     fetchTopDish();
   }, []);
-
-  const [allReviews, setallReviews] = useState(0);
 
   const handleNext = () => {
     setActiveStep((prev) => (prev + 1) % maxSteps);
@@ -118,32 +155,44 @@ const Home = () => {
     setActiveStep(step);
   };
 
+  const sectionHeading = {
+    fontWeight: 900,
+    fontSize: { xs: "1.6rem", sm: "2rem", md: "2.5rem" },
+    letterSpacing: "-1px",
+    background: "linear-gradient(90deg, #E85D04, #D62828)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    textAlign: "center",
+  };
+
+  const sectionUnderline = {
+    width: 75,
+    height: 4,
+    borderRadius: 5,
+    background: "linear-gradient(90deg, #E85D04, #D62828)",
+    mt: 1.2,
+    mb: 1.5,
+  };
+
   return (
-    <>
+    <Box sx={{ width: "100%", overflow: "hidden" }}>
+
+      {/* ================= HERO CAROUSEL ================= */}
+
       <Box
         sx={{
-          maxWidth: "100%",
-          flexGrow: 1,
-          mt: 4,
-          overflow: "hidden", // hides scroll bar
+          width: "100%",
           position: "relative",
-          backgroundColor: "rgb(249, 249, 249)",
+          overflow: "hidden",
+          mt: { xs: 0, md: 1 },
         }}
       >
-        {/* Carousel */}
         <AutoPlaySwipeableViews
           index={activeStep}
-          onChangeIndex={(step) => setActiveStep(step)}
+          onChangeIndex={handleStepChange}
           interval={3000}
           enableMouseEvents
           axis="x"
-          onTransitionEnd={() => {
-            if (activeStep === maxSteps - 1) {
-              setTimeout(() => {
-                setActiveStep(0); // reset to start after last image
-              }, 500); // wait for the animation to finish
-            }
-          }}
           style={{ overflow: "hidden" }}
         >
           {images.map((step, index) => (
@@ -153,13 +202,19 @@ const Home = () => {
                 src={step.imgPath}
                 alt={step.label}
                 sx={{
-                  height: 564,
+                  height: {
+                    xs: 260,
+                    sm: 380,
+                    md: 480,
+                    lg: 564,
+                  },
                   width: "100%",
                   objectFit: "cover",
                   display: "block",
                 }}
               />
 
+              {/* Carousel Text Overlay */}
               <Box
                 sx={{
                   position: "absolute",
@@ -169,19 +224,25 @@ const Home = () => {
                   flexDirection: "column",
                   justifyContent: "flex-end",
                   alignItems: "flex-start",
-                  textAlign: "center",
-                  px: 4,
-                  pb: 5,
+                  textAlign: "left",
+                  px: { xs: 3, sm: 5, md: 8 },
+                  pb: { xs: 4, sm: 5, md: 7 },
                   boxSizing: "border-box",
                   background:
-                    "linear-gradient(to top, rgba(0,0,0,0.65), transparent 60%)",
+                    "linear-gradient(to top, rgba(0,0,0,0.75), transparent 65%)",
                 }}
               >
                 <Box sx={{ width: "100%" }}>
                   <Typography
-                    variant="h3"
                     sx={{
+                      fontSize: {
+                        xs: "1.6rem",
+                        sm: "2.5rem",
+                        md: "3.2rem",
+                        lg: "3.5rem",
+                      },
                       fontWeight: 900,
+                      lineHeight: 1.2,
                       textShadow: "2px 2px 8px rgba(0,0,0,0.5)",
                     }}
                   >
@@ -189,9 +250,13 @@ const Home = () => {
                   </Typography>
 
                   <Typography
-                    variant="subtitle1"
                     sx={{
                       mt: 1,
+                      fontSize: {
+                        xs: "0.85rem",
+                        sm: "1rem",
+                        md: "1.15rem",
+                      },
                       textShadow: "1px 1px 5px rgba(0,0,0,0.6)",
                     }}
                   >
@@ -202,496 +267,521 @@ const Home = () => {
             </Box>
           ))}
         </AutoPlaySwipeableViews>
+
+        {/* Previous Button */}
+        <IconButton
+          onClick={handleBack}
+          sx={{
+            position: "absolute",
+            top: "50%",
+            left: { xs: 8, sm: 16, md: 25 },
+            transform: "translateY(-50%)",
+            color: "#fff",
+            backgroundColor: "rgba(0,0,0,0.45)",
+            width: { xs: 34, sm: 42, md: 48 },
+            height: { xs: 34, sm: 42, md: 48 },
+            "&:hover": {
+              backgroundColor: "rgba(0,0,0,0.75)",
+            },
+          }}
+        >
+          <KeyboardArrowLeft
+            sx={{ fontSize: { xs: 25, sm: 32, md: 38 } }}
+          />
+        </IconButton>
+
+        {/* Next Button */}
+        <IconButton
+          onClick={handleNext}
+          sx={{
+            position: "absolute",
+            top: "50%",
+            right: { xs: 8, sm: 16, md: 25 },
+            transform: "translateY(-50%)",
+            color: "#fff",
+            backgroundColor: "rgba(0,0,0,0.45)",
+            width: { xs: 34, sm: 42, md: 48 },
+            height: { xs: 34, sm: 42, md: 48 },
+            "&:hover": {
+              backgroundColor: "rgba(0,0,0,0.75)",
+            },
+          }}
+        >
+          <KeyboardArrowRight
+            sx={{ fontSize: { xs: 25, sm: 32, md: 38 } }}
+          />
+        </IconButton>
       </Box>
 
-      <IconButton
-        onClick={handleBack}
-        sx={{
-          position: "absolute",
-          top: "50%",
-          left: 0,
-          transform: "translateY(-50%)",
-          color: "white",
-          backgroundColor: "rgba(0,0,0,0.4)",
-          "&:hover": {
-            backgroundColor: "rgba(0,0,0,0.6)",
-          },
-        }}
-      >
-        <KeyboardArrowLeft />
-      </IconButton>
+      {/* ================= CATEGORY SECTION ================= */}
 
-      <IconButton
-        onClick={handleNext}
-        sx={{
-          position: "absolute",
-          top: "50%",
-          right: 0,
-          transform: "translateY(-50%)",
-          color: "white",
-          backgroundColor: "rgba(0,0,0,0.4)",
-          "&:hover": {
-            backgroundColor: "rgba(0,0,0,0.6)",
-          },
-        }}
-      >
-        <KeyboardArrowRight />
-      </IconButton>
-
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-        }}
-      >
+      <Container maxWidth="xl">
         <Box
           sx={{
-            mt: 9,
-            mb: 4,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
+            mt: { xs: 5, sm: 7, md: 9 },
+            mb: 4,
             textAlign: "center",
+            px: 1,
           }}
         >
-          <Typography
-            variant="h4"
-            sx={{
-              fontWeight: 900,
-              fontSize: { xs: "1.8rem", sm: "2.5rem" },
-              letterSpacing: "-1px",
-              background: "linear-gradient(90deg, #E85D04, #D62828)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              display: "inline-block",
-            }}
-          >
-            Specially Made for You!
-            <span style={{ WebkitTextFillColor: "#E85D04" }}> ✨</span>
+          <Typography sx={sectionHeading}>
+            Specially Made for You! ✨
           </Typography>
 
-          <Box
-            sx={{
-              width: 75,
-              height: 4,
-              borderRadius: 5,
-              background: "linear-gradient(90deg, #E85D04, #D62828)",
-              mt: 1.2,
-              mb: 1.5,
-            }}
-          />
+          <Box sx={sectionUnderline} />
 
           <Typography
-            variant="body1"
             sx={{
               color: "#8B6B58",
-              fontSize: { xs: "0.9rem", sm: "1rem" },
+              fontSize: { xs: "0.85rem", sm: "1rem" },
             }}
           >
             Handpicked delights, just for your taste.
           </Typography>
         </Box>
+
         <Grid
           container
-          spacing={2}
-          size={{
-            sm: 12,
-            md: 6,
-            lg: 3,
-          }}
-          sx={{
-            gap: 3,
-            mt: 4,
-            display: "flex",
-            justifyContent: "center",
-          }}
+          spacing={{ xs: 2, sm: 3 }}
+          justifyContent="center"
+          sx={{ mb: { xs: 6, md: 9 } }}
         >
-          <Grid item sx={{ textAlign: "center" }}>
-            <Card>
-              <CardMedia
-                component="img"
-                image={pasta}
-                sx={{
-                  height: "200px",
-                  width: "200px",
-                  objectFit: "cover",
-                  mx: "auto",
-                  transition: "transform 0.3s ease-in-out",
-                  "&:hover": {
-                    transform: "scale(1.1)",
-                  },
-                }}
-                onClick={() => navigator("/dishes", { state: "appetizer" })}
-              />
-              <CardContent sx={{ width: "200px" }}>
-                <Typography variant="h6">Appetizer</Typography>
-                <Typography
-                  variant="caption"
-                  sx={{ color: "gray", fontSize: "13px" }}
-                >
-                  Tasty starters to awaken your appetite.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid item sx={{ textAlign: "center" }}>
-            <Card>
-              <CardMedia
-                component="img"
-                image={burgur}
-                sx={{
-                  height: "200px",
-                  width: "200px",
-                  objectFit: "cover",
-                  mx: "auto",
-                  transition: "transform 0.3s ease-in-out",
-                  "&:hover": {
-                    transform: "scale(1.1)",
-                  },
-                }}
-                onClick={() => navigator("/dishes", { state: "main-course" })}
-              />
-              <CardContent sx={{ width: "200px" }}>
-                <Typography variant="h6">Main-course</Typography>
-                <Typography
-                  variant="caption"
-                  sx={{ color: "gray", fontSize: "13px" }}
-                >
-                  Hearty and tasty dishes to satisfy your hunger.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid item sx={{ textAlign: "center" }}>
-            <Card>
-              <CardMedia
-                component="img"
-                image={juice}
-                sx={{
-                  height: "200px",
-                  width: "200px",
-                  objectFit: "cover",
-                  mx: "auto",
-                  transition: "transform 0.3s ease-in-out",
-                  "&:hover": {
-                    transform: "scale(1.1)",
-                  },
-                }}
-                onClick={() => navigator("/dishes", { state: "beverage" })}
-              />
-              <CardContent sx={{ width: "200px" }}>
-                <Typography variant="h6">Beverage</Typography>
-                <Typography
-                  variant="caption"
-                  sx={{ color: "gray", fontSize: "13px" }}
-                >
-                  Refreshing drinks to complement every dish.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid item sx={{ textAlign: "center" }}>
-            <Card>
-              <CardMedia
-                component="img"
-                image={dessert}
-                sx={{
-                  height: "200px",
-                  width: "200px",
-                  objectFit: "cover",
-                  mx: "auto",
-                  transition: "transform 0.3s ease-in-out",
-                  "&:hover": {
-                    transform: "scale(1.1)",
-                  },
-                }}
-                onClick={() => navigator("/dishes", { state: "dessert" })}
-              />
-              <CardContent sx={{ width: "200px" }}>
-                <Typography variant="h6">Dessert</Typography>
-                <Typography
-                  variant="caption"
-                  sx={{ color: "gray", fontSize: "13px" }}
-                >
-                  Sweet treats to finish every meal.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-        </Grid>
-      </Box>
-
-      <Typography
-        variant="h4"
-        sx={{
-          textAlign: "center",
-          fontWeight: "bold",
-          color: "#d32f2f",
-          textShadow: "1px 1px #fbc02d",
-          mt: 13,
-          // mb: 2,
-          fontFamily: "cursive",
-          animation: "helloFlash 1.5s infinite alternate",
-          "@keyframes helloFlash": {
-            from: { color: "#d32f2f" },
-            to: { color: "#f57c00" },
-          },
-        }}
-      >
-        Say Hello to Our Newest Dishes!
-      </Typography>
-
-      <Box>
-        <Grid
-          container
-          spacing={2}
-          size={{
-            sm: 12,
-            md: 6,
-            lg: 3,
-          }}
-          sx={{
-            gap: 3,
-            mt: 10,
-            mb: 10,
-            display: "flex",
-            justifyContent: "center",
-          }}
-        >
-          {recentDish.map((dish, index) => (
-            <Grid item key={index} sx={{ textAlign: "center" }}>
+          {categories.map((category) => (
+            <Grid
+              item
+              xs={6}
+              sm={6}
+              md={4}
+              lg={3}
+              key={category.title}
+              sx={{ display: "flex", justifyContent: "center" }}
+            >
               <Card
+                onClick={() =>
+                  navigator("/dishes", {
+                    state: category.category,
+                  })
+                }
                 sx={{
-                  width: 260,
+                  width: "100%",
+                  maxWidth: 260,
                   height: "100%",
-                  mx: "auto",
+                  cursor: "pointer",
                   borderRadius: 3,
-                  boxShadow: 5,
-                  position: "relative",
-                  overflow: "visible",
-                  transition: "transform 0.3s, box-shadow 0.3s",
+                  overflow: "hidden",
+                  textAlign: "center",
+                  boxShadow: 3,
+                  transition: "0.3s",
                   "&:hover": {
-                    transform: "scale(1.05)",
-                    boxShadow: 10,
+                    transform: "translateY(-7px)",
+                    boxShadow: 7,
                   },
                 }}
               >
-                {/* 🆕 Animated Starburst NEW Sticker */}
-                <Box
-                  component="img"
-                  src={newsticker}
-                  alt="new"
-                  sx={{
-                    position: "absolute",
-                    top: -20,
-                    left: -20,
-                    width: 60,
-                    height: 60,
-                    zIndex: 10,
-                    animation: "stickerFlash 1s infinite alternate",
-                  }}
-                />
-
                 <CardMedia
                   component="img"
-                  // image={`http://localhost:5000/${dish.image}`}
-                  image={getImageUrl(dish.image)}
-                  alt={dish.foodname}
+                  image={category.image}
+                  alt={category.title}
                   sx={{
-                    height: 180,
-                    objectFit: "cover",
-                    borderTopLeftRadius: 12,
-                    borderTopRightRadius: 12,
+                    height: {
+                      xs: 130,
+                      sm: 170,
+                      md: 190,
+                    },
+                    width: "100%",
+                    objectFit: "contain",
+                    p: 1,
+                    boxSizing: "border-box",
+                    transition: "transform 0.3s",
+                    "&:hover": {
+                      transform: "scale(1.06)",
+                    },
                   }}
-                  onClick={() => navigator("/dishes", { state: dish.category })}
                 />
+
                 <CardContent
                   sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 1,
-                    alignItems: "center",
-                    px: 2,
-                    py: 1,
+                    px: { xs: 1, sm: 2 },
+                    py: { xs: 1.5, sm: 2 },
+                    "&:last-child": { pb: 2 },
                   }}
                 >
-                  <Typography variant="h6" sx={{ fontWeight: "bold" }}>
-                    {dish.foodname}
-                  </Typography>
                   <Typography
-                    variant="body2"
                     sx={{
-                      color: "gray",
-                      fontSize: "13px",
-                      textAlign: "center",
-                      height: 32,
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
+                      fontWeight: 800,
+                      fontSize: {
+                        xs: "0.95rem",
+                        sm: "1.1rem",
+                      },
+                      color: "#59351F",
                     }}
                   >
-                    {dish.description || "Tasty & freshly prepared"}
-                  </Typography>
-                  <Typography
-                    variant="body1"
-                    sx={{ fontWeight: "medium", color: "#388e3c" }}
-                  >
-                    ₹{dish.price}
-                  </Typography>
-                  <Typography
-                    variant="caption"
-                    sx={{
-                      backgroundColor: "#f0f0f0",
-                      px: 1.5,
-                      py: 0.5,
-                      borderRadius: 20,
-                      fontSize: "11px",
-                      color: "#555",
-                    }}
-                  >
-                    {dish.category.toUpperCase()}
+                    {category.title}
                   </Typography>
 
-                  <IconButton
-                    onClick={() => {
-                      dispatcher(addItem(dish));
-                      showAlert("Added to Cart", "success"); // optional alert
-                    }}
+                  <Typography
                     sx={{
-                      backgroundColor: "#ff7043ff",
-                      color: "#fff",
-                      borderRadius: "10px",
-                      width: "40px",
-                      "&:hover": {
-                        backgroundColor: "#ff8a65",
+                      color: "#777",
+                      fontSize: {
+                        xs: "0.7rem",
+                        sm: "0.8rem",
                       },
+                      mt: 0.7,
+                      lineHeight: 1.5,
                     }}
                   >
-                    <AddShoppingCartIcon fontSize="small" />
-                  </IconButton>
+                    {category.description}
+                  </Typography>
                 </CardContent>
               </Card>
             </Grid>
           ))}
         </Grid>
-      </Box>
 
-      <Box sx={{ mt: 6 }}>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            mb: 4,
-          }}
-        >
+        {/* ================= RECENT DISHES ================= */}
+
+        <Box sx={{ mb: { xs: 6, md: 9 } }}>
           <Typography
-            variant="h4"
             sx={{
+              textAlign: "center",
               fontWeight: 900,
-              fontSize: { xs: "1.8rem", sm: "2.5rem" },
-              letterSpacing: "-1px",
-              background: "linear-gradient(90deg, #E85D04, #D62828)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              textAlign: "center",
+              color: "#D62828",
+              textShadow: "1px 1px #fbc02d",
+              fontFamily: "cursive",
+              fontSize: {
+                xs: "1.45rem",
+                sm: "2rem",
+                md: "2.5rem",
+              },
+              px: 1,
+              "@keyframes helloFlash": {
+                from: { color: "#d32f2f" },
+                to: { color: "#f57c00" },
+              },
+              animation: "helloFlash 1.5s infinite alternate",
             }}
           >
-            🔥 Best Selling Dishes
+            Say Hello to Our Newest Dishes!
           </Typography>
 
-          <Box
-            sx={{
-              width: 75,
-              height: 4,
-              borderRadius: 5,
-              background: "linear-gradient(90deg, #E85D04, #D62828)",
-              mt: 1.2,
-              mb: 1.5,
-            }}
-          />
-
-          <Typography
-            variant="body1"
-            sx={{
-              color: "#8B6B58",
-              fontSize: { xs: "0.9rem", sm: "1rem" },
-              textAlign: "center",
-            }}
+          <Grid
+            container
+            spacing={{ xs: 2, sm: 3 }}
+            justifyContent="center"
+            sx={{ mt: { xs: 3, md: 5 } }}
           >
-            Our most loved dishes, picked just for you!
-          </Typography>
+            {recentDish.map((dish, index) => (
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                md={4}
+                lg={3}
+                key={dish._id || index}
+                sx={{ display: "flex", justifyContent: "center" }}
+              >
+                <Card
+                  sx={{
+                    width: "100%",
+                    maxWidth: 290,
+                    height: "100%",
+                    mx: "auto",
+                    borderRadius: 3,
+                    boxShadow: 4,
+                    position: "relative",
+                    overflow: "visible",
+                    transition: "transform 0.3s, box-shadow 0.3s",
+                    "&:hover": {
+                      transform: {
+                        xs: "none",
+                        md: "translateY(-7px)",
+                      },
+                      boxShadow: 8,
+                    },
+                  }}
+                >
+                  {/* NEW Sticker */}
+                  <Box
+                    component="img"
+                    src={newsticker}
+                    alt="New"
+                    sx={{
+                      position: "absolute",
+                      top: -13,
+                      left: -13,
+                      width: { xs: 48, sm: 55 },
+                      height: { xs: 48, sm: 55 },
+                      zIndex: 10,
+                      animation: "stickerFlash 1s infinite alternate",
+                      "@keyframes stickerFlash": {
+                        from: { transform: "rotate(-8deg) scale(1)" },
+                        to: { transform: "rotate(8deg) scale(1.1)" },
+                      },
+                    }}
+                  />
+
+                  <CardMedia
+                    component="img"
+                    image={getImageUrl(dish.image)}
+                    alt={dish.foodname}
+                    onClick={() =>
+                      navigator("/dishes", {
+                        state: dish.category,
+                      })
+                    }
+                    sx={{
+                      height: { xs: 170, sm: 180, md: 190 },
+                      width: "100%",
+                      objectFit: "cover",
+                      borderTopLeftRadius: 12,
+                      borderTopRightRadius: 12,
+                      cursor: "pointer",
+                    }}
+                  />
+
+                  <CardContent
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 1,
+                      alignItems: "center",
+                      px: 2,
+                      py: 2,
+                      "&:last-child": { pb: 2 },
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontWeight: 800,
+                        fontSize: { xs: "1rem", sm: "1.1rem" },
+                        color: "#59351F",
+                        textAlign: "center",
+                      }}
+                    >
+                      {dish.foodname}
+                    </Typography>
+
+                    <Typography
+                      sx={{
+                        color: "#777",
+                        fontSize: "13px",
+                        textAlign: "center",
+                        minHeight: 38,
+                        maxHeight: 38,
+                        overflow: "hidden",
+                      }}
+                    >
+                      {dish.description || "Tasty & freshly prepared"}
+                    </Typography>
+
+                    <Typography
+                      sx={{
+                        fontWeight: 800,
+                        color: "#388e3c",
+                        fontSize: "1.1rem",
+                      }}
+                    >
+                      ₹{dish.price}
+                    </Typography>
+
+                    <Typography
+                      sx={{
+                        backgroundColor: "#FFF0E2",
+                        px: 1.8,
+                        py: 0.6,
+                        borderRadius: 20,
+                        fontSize: "11px",
+                        fontWeight: 700,
+                        color: "#8B4513",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {dish.category}
+                    </Typography>
+
+                    <IconButton
+                      onClick={() => {
+                        dispatcher(addItem(dish));
+                      }}
+                      aria-label="Add to cart"
+                      sx={{
+                        backgroundColor: "#E85D04",
+                        color: "#fff",
+                        borderRadius: "10px",
+                        width: 42,
+                        height: 42,
+                        mt: 0.5,
+                        "&:hover": {
+                          backgroundColor: "#D62828",
+                        },
+                      }}
+                    >
+                      <AddShoppingCart fontSize="small" />
+                    </IconButton>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
         </Box>
 
-        <List sx={{ width: "100%", maxWidth: 800, mx: "auto" }}>
-          {topDishes.map((dish, index) => (
-            <React.Fragment key={index}>
+        {/* ================= BEST SELLING DISHES ================= */}
+
+        <Box
+          sx={{
+            mt: { xs: 5, md: 7 },
+            mb: { xs: 5, md: 8 },
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              mb: 4,
+              px: 1,
+            }}
+          >
+            <Typography sx={sectionHeading}>
+              🔥 Best Selling Dishes
+            </Typography>
+
+            <Box sx={sectionUnderline} />
+
+            <Typography
+              sx={{
+                color: "#8B6B58",
+                fontSize: { xs: "0.85rem", sm: "1rem" },
+                textAlign: "center",
+              }}
+            >
+              Our most loved dishes, picked just for you!
+            </Typography>
+          </Box>
+
+          <List
+            sx={{
+              width: "100%",
+              maxWidth: 850,
+              mx: "auto",
+              px: { xs: 1, sm: 2 },
+              boxSizing: "border-box",
+            }}
+          >
+            {topDishes.map((dish, index) => (
               <ListItem
-                alignItems="flex-start"
+                key={dish._id || index}
+                alignItems="center"
                 sx={{
-                  backgroundColor: "#fff8f0",
+                  backgroundColor: "#FFF8F0",
+                  border: "1px solid #F3E1D1",
                   borderRadius: 3,
                   mb: 2,
                   boxShadow: 2,
-                  px: 2,
-                  py: 1,
+                  px: { xs: 1.5, sm: 2.5 },
+                  py: { xs: 1.5, sm: 2 },
+                  transition: "0.3s",
                   "&:hover": {
-                    backgroundColor: "#ffe9d8",
+                    backgroundColor: "#FFE9D8",
+                    transform: {
+                      xs: "none",
+                      md: "translateX(5px)",
+                    },
                   },
                 }}
               >
-                <ListItemAvatar>
+                <ListItemAvatar sx={{ minWidth: { xs: 65, sm: 80 } }}>
                   <Avatar
                     variant="rounded"
-                    // src={`http://localhost:5000/${dish.image}`}
                     src={getImageUrl(dish.image)}
                     alt={dish.foodname}
-                    sx={{ width: 60, height: 60, mr: 2 }}
+                    sx={{
+                      width: { xs: 52, sm: 65 },
+                      height: { xs: 52, sm: 65 },
+                      borderRadius: 2,
+                    }}
                   />
                 </ListItemAvatar>
 
                 <ListItemText
+                  sx={{ minWidth: 0, mr: 1 }}
                   primary={
-                    <Box
-                      display="flex"
-                      justifyContent="space-between"
-                      alignItems="center"
+                    <Typography
+                      sx={{
+                        fontWeight: 800,
+                        color: "#59351F",
+                        fontSize: {
+                          xs: "0.85rem",
+                          sm: "1rem",
+                        },
+                        overflowWrap: "anywhere",
+                      }}
                     >
-                      <Typography variant="subtitle1" fontWeight="bold">
-                        {dish.foodname}
-                      </Typography>
-                      <Box textAlign="right">
-                        <Typography variant="subtitle1" color="green">
-                          ₹{dish.price}
-                        </Typography>
-                        <Typography variant="caption" color="text.secondary">
-                          🛒 {dish.totalSold || 0} sold
-                        </Typography>
-                      </Box>
-                    </Box>
+                      {dish.foodname}
+                    </Typography>
                   }
                   secondary={
-                    <>
-                      <Typography
-                        component="span"
-                        variant="body2"
-                        color="text.secondary"
-                      >
-                        {dish.category.toUpperCase()} | ⭐{" "}
-                        {dish.averageRating?.toFixed(1) || "0.0"} / 5
-                      </Typography>
-                    </>
+                    <Typography
+                      component="span"
+                      sx={{
+                        display: "block",
+                        color: "#8B6B58",
+                        fontSize: {
+                          xs: "0.68rem",
+                          sm: "0.8rem",
+                        },
+                        mt: 0.5,
+                        textTransform: "capitalize",
+                      }}
+                    >
+                      {dish.category} | ⭐{" "}
+                      {dish.averageRating?.toFixed(1) || "0.0"} / 5
+                    </Typography>
                   }
                 />
+
+                <Box
+                  sx={{
+                    textAlign: "right",
+                    flexShrink: 0,
+                    minWidth: { xs: 65, sm: 90 },
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontWeight: 800,
+                      color: "#388e3c",
+                      fontSize: {
+                        xs: "0.85rem",
+                        sm: "1rem",
+                      },
+                    }}
+                  >
+                    ₹{dish.price}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      fontSize: {
+                        xs: "0.65rem",
+                        sm: "0.75rem",
+                      },
+                      color: "#8B6B58",
+                      mt: 0.5,
+                    }}
+                  >
+                    🛒 {dish.totalSold || 0} sold
+                  </Typography>
+                </Box>
               </ListItem>
-            </React.Fragment>
-          ))}
-        </List>
-      </Box>
-    </>
+            ))}
+          </List>
+        </Box>
+      </Container>
+    </Box>
   );
 };
 

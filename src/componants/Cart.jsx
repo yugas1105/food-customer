@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 
 import {
@@ -45,7 +46,6 @@ const Cart = () => {
 
   const [loading, setLoading] = useState(false);
 
-  // Calculate total whenever cart items change
   useEffect(() => {
     dispatcher(calculateTotal());
   }, [cartItem, dispatcher]);
@@ -64,19 +64,19 @@ const Cart = () => {
       });
     };
 
-    const res = await loadScript(
-      "https://checkout.razorpay.com/v1/checkout.js",
-    );
-
-    if (!res) {
-      showAlert(
-        "Razorpay SDK failed to load. Check your internet connection.",
-        "error",
-      );
-      return false;
-    }
-
     try {
+      const res = await loadScript(
+        "https://checkout.razorpay.com/v1/checkout.js"
+      );
+
+      if (!res) {
+        showAlert(
+          "Razorpay SDK failed to load. Check your internet connection.",
+          "error"
+        );
+        return false;
+      }
+
       const razorpay = await API.post("/api/razorpayorder", {
         customer: userData._id,
         amount: cartTotal,
@@ -93,7 +93,10 @@ const Cart = () => {
         handler: function (response) {
           console.log("Payment response:", response);
 
-          showAlert("Payment completed. Verifying payment...", "success");
+          showAlert(
+            "Payment completed. Verifying payment...",
+            "success"
+          );
 
           // Verify payment signature on backend.
           // Clear cart only after successful backend verification.
@@ -178,53 +181,60 @@ const Cart = () => {
     <Box
       sx={{
         minHeight: "100vh",
-        backgroundColor: "#FFF",
-        pt: { xs: 11, md: 13 },
-        pb: 6,
-        px: { xs: 2, sm: 3, md: 5 },
+        backgroundColor: "#FFF8F0",
+        pt: { xs: 10, sm: 11, md: 13 },
+        pb: { xs: 4, md: 6 },
+        px: { xs: 1.5, sm: 3, md: 5, lg: 7 },
         boxSizing: "border-box",
         overflowX: "hidden",
       }}
     >
       {cartItem.length > 0 ? (
-        <Box sx={{ width: "100%" }}>
-          {/* ================= ORDER SUMMARY ================= */}
+        <Box sx={{ width: "100%", maxWidth: 1500, mx: "auto" }}>
+
+          {/* ORDER SUMMARY */}
 
           <Paper
             elevation={0}
             sx={{
-              p: { xs: 1.5, sm: 2 },
-              mb: 2,
-              borderRadius: 2.5,
+              p: { xs: 2, sm: 2.5, md: 3 },
+              mb: { xs: 3, md: 4 },
+              borderRadius: { xs: 2.5, md: 3 },
               backgroundColor: "#fff",
-              border: "1px solid #F0E2D8",
-              boxShadow: "0 2px 10px rgba(89,53,31,0.05)",
+              border: "1px solid #F3E1D1",
+              boxShadow: "0 4px 15px rgba(89,53,31,0.06)",
               width: "100%",
               boxSizing: "border-box",
             }}
           >
-            {/* Heading */}
             <Typography
               sx={{
-                fontWeight: 800,
+                fontWeight: 900,
                 color: "#59351F",
-                fontSize: "16px",
-                mb: 1,
+                fontSize: { xs: 17, sm: 19, md: 21 },
+                mb: 1.5,
               }}
             >
               Order Summary
             </Typography>
 
-            <Divider sx={{ mb: 1.5, borderColor: "#F0E2D8" }} />
+            <Divider sx={{ mb: 2, borderColor: "#F0E2D8" }} />
 
-            {/* Summary Details */}
-            <Grid container spacing={1}>
+            <Grid container spacing={{ xs: 2, sm: 2.5 }}>
               <Grid item xs={6} sm={3}>
                 <Typography variant="caption" color="#8B6B58">
                   Total Items
                 </Typography>
-                <Typography fontWeight={700} fontSize="14px" color="#59351F">
-                  {cartItem.reduce((total, item) => total + item.Qty, 0)}
+
+                <Typography
+                  fontWeight={800}
+                  fontSize={{ xs: 15, sm: 17 }}
+                  color="#59351F"
+                >
+                  {cartItem.reduce(
+                    (total, item) => total + item.Qty,
+                    0
+                  )}
                 </Typography>
               </Grid>
 
@@ -232,7 +242,12 @@ const Cart = () => {
                 <Typography variant="caption" color="#8B6B58">
                   Subtotal
                 </Typography>
-                <Typography fontWeight={700} fontSize="14px" color="#59351F">
+
+                <Typography
+                  fontWeight={800}
+                  fontSize={{ xs: 15, sm: 17 }}
+                  color="#59351F"
+                >
                   ₹ {cartTotal}
                 </Typography>
               </Grid>
@@ -241,7 +256,12 @@ const Cart = () => {
                 <Typography variant="caption" color="#8B6B58">
                   Delivery Charges
                 </Typography>
-                <Typography fontWeight={700} fontSize="14px" color="#16834A">
+
+                <Typography
+                  fontWeight={800}
+                  fontSize={{ xs: 15, sm: 17 }}
+                  color="#16834A"
+                >
                   Free
                 </Typography>
               </Grid>
@@ -250,35 +270,38 @@ const Cart = () => {
                 <Typography variant="caption" color="#8B6B58">
                   Grand Total
                 </Typography>
-                <Typography fontWeight={900} fontSize="16px" color="#D62828">
+
+                <Typography
+                  fontWeight={900}
+                  fontSize={{ xs: 17, sm: 19 }}
+                  color="#D62828"
+                >
                   ₹ {cartTotal}
                 </Typography>
               </Grid>
             </Grid>
 
-            {/* Compact Bottom Section */}
-            <Box
-              sx={{
-                mt: 1.5,
-                pt: 1.2,
-                borderTop: "1px solid #F0E2D8",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 1,
-              }}
+            <Divider sx={{ my: 2, borderColor: "#F0E2D8" }} />
+
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              alignItems={{ xs: "stretch", sm: "center" }}
+              justifyContent="space-between"
+              spacing={2}
             >
               <Stack
                 direction="row"
                 alignItems="center"
-                spacing={0.6}
-                sx={{ minWidth: 0 }}
+                spacing={1}
               >
-                <PaymentIcon sx={{ fontSize: 15, color: "#8B6B58" }} />
+                <PaymentIcon
+                  sx={{ fontSize: 19, color: "#8B6B58" }}
+                />
+
                 <Typography
                   sx={{
                     color: "#8B6B58",
-                    fontSize: "11px",
+                    fontSize: { xs: 12, sm: 13 },
                   }}
                 >
                   Secure payment by Razorpay
@@ -289,27 +312,30 @@ const Cart = () => {
                 variant="contained"
                 onClick={placeOrder}
                 disabled={loading || cartItem.length === 0}
+                fullWidth={false}
                 startIcon={
                   loading ? (
-                    <CircularProgress size={13} color="inherit" />
+                    <CircularProgress size={17} color="inherit" />
                   ) : (
-                    <PaymentIcon sx={{ fontSize: 15 }} />
+                    <PaymentIcon />
                   )
                 }
                 sx={{
-                  flexShrink: 0,
-                  minWidth: 145,
-                  px: 2,
-                  py: 0.7,
-                  borderRadius: 1.5,
-                  fontSize: "12px",
-                  fontWeight: 700,
+                  width: { xs: "100%", sm: "auto" },
+                  minWidth: { sm: 175 },
+                  px: 3,
+                  py: 1.2,
+                  borderRadius: 2,
+                  fontSize: { xs: 13, sm: 14 },
+                  fontWeight: 800,
                   textTransform: "none",
-                  background: "linear-gradient(135deg, #E85D04, #D62828)",
-                  boxShadow: "none",
+                  background:
+                    "linear-gradient(135deg, #E85D04, #D62828)",
+                  boxShadow: "0 4px 12px rgba(232,93,4,0.2)",
                   "&:hover": {
-                    background: "linear-gradient(135deg, #D62828, #A4161A)",
-                    boxShadow: "0 3px 8px rgba(214,40,40,0.15)",
+                    background:
+                      "linear-gradient(135deg, #D62828, #A4161A)",
+                    boxShadow: "0 5px 15px rgba(214,40,40,0.2)",
                   },
                   "&:disabled": {
                     background: "#D6C6BA",
@@ -319,26 +345,28 @@ const Cart = () => {
               >
                 {loading ? "Processing..." : "Place Order"}
               </Button>
-            </Box>
+            </Stack>
           </Paper>
 
-          {/* ================= CART ITEMS ================= */}
+          {/* CART ITEMS HEADING */}
 
           <Typography
             variant="h5"
             sx={{
               fontWeight: 900,
               color: "#59351F",
-              mb: 3,
+              mb: { xs: 2, md: 3 },
+              fontSize: { xs: 20, sm: 23, md: 26 },
             }}
           >
             Your Cart Items
           </Typography>
 
+          {/* CART GRID */}
+
           <Grid
             container
-            spacing={3}
-            justifyContent="flex-start"
+            spacing={{ xs: 2, sm: 2.5, md: 3 }}
             alignItems="stretch"
           >
             {cartItem.map((dish) => {
@@ -360,49 +388,61 @@ const Cart = () => {
                   <Card
                     sx={{
                       width: "100%",
-                      height: 420,
-                      minHeight: 420,
-                      maxWidth: "100%",
                       display: "flex",
                       flexDirection: "column",
-                      position: "relative",
-                      borderRadius: "18px",
+                      borderRadius: { xs: 2.5, md: 3 },
                       overflow: "hidden",
                       backgroundColor: "#fff",
                       border: "1px solid #F3E1D1",
-                      boxShadow: "0 4px 15px rgba(89,53,31,0.08)",
+                      boxShadow: "0 4px 15px rgba(89,53,31,0.07)",
                       transition: "all 0.3s ease",
-
                       "&:hover": {
-                        transform: "translateY(-8px)",
-                        boxShadow: "0 12px 28px rgba(89,53,31,0.18)",
+                        transform: {
+                          xs: "none",
+                          md: "translateY(-6px)",
+                        },
+                        boxShadow:
+                          "0 12px 25px rgba(89,53,31,0.14)",
                       },
                     }}
                   >
-                    {/* Food Image */}
-                    <Box sx={{ position: "relative", overflow: "hidden" }}>
+                    {/* FOOD IMAGE */}
+
+                    <Box
+                      sx={{
+                        position: "relative",
+                        overflow: "hidden",
+                      }}
+                    >
                       <CardMedia
                         component="img"
                         image={getImageUrl(dish.image)}
                         alt={dish.foodname}
                         sx={{
                           width: "100%",
-                          minWidth: "300px",
-                          height: 200,
+                          height: {
+                            xs: 190,
+                            sm: 180,
+                            md: 190,
+                            lg: 200,
+                          },
                           objectFit: "cover",
                           objectPosition: "center",
                           display: "block",
                           transition: "transform 0.4s ease",
-
                           "&:hover": {
-                            transform: "scale(1.04)",
+                            transform: {
+                              xs: "none",
+                              md: "scale(1.05)",
+                            },
                           },
                         }}
                       />
                     </Box>
 
-                    {/* Category Label */}
-                    <Box sx={{ px: 2.2, pt: 1.5 }}>
+                    {/* CATEGORY */}
+
+                    <Box sx={{ px: 2, pt: 1.5 }}>
                       <Typography
                         component="span"
                         sx={{
@@ -412,10 +452,10 @@ const Cart = () => {
                           backgroundColor: "#FFF1E6",
                           px: 1.3,
                           py: 0.5,
-                          borderRadius: "6px",
-                          fontSize: "11px",
+                          borderRadius: 1,
+                          fontSize: 10,
                           fontWeight: 800,
-                          letterSpacing: "0.6px",
+                          letterSpacing: "0.5px",
                           textTransform: "uppercase",
                         }}
                       >
@@ -423,14 +463,13 @@ const Cart = () => {
                       </Typography>
                     </Box>
 
-                    {/* Food Details */}
+                    {/* FOOD DETAILS */}
+
                     <CardContent
                       sx={{
                         flexGrow: 1,
-                        p: 2.2,
-                        pt: 1.5,
+                        p: 2,
                         pb: 1,
-                        minHeight: 0,
                       }}
                     >
                       <Typography
@@ -438,7 +477,8 @@ const Cart = () => {
                         sx={{
                           fontWeight: 800,
                           color: "#59351F",
-                          mb: 1,
+                          mb: 0.8,
+                          fontSize: { xs: 17, sm: 18 },
                           overflow: "hidden",
                           textOverflow: "ellipsis",
                           whiteSpace: "nowrap",
@@ -451,95 +491,116 @@ const Cart = () => {
                         variant="body2"
                         sx={{
                           color: "#8B817A",
-                          fontSize: "13px",
+                          fontSize: 13,
                           lineHeight: 1.6,
                           display: "-webkit-box",
                           WebkitLineClamp: 2,
                           WebkitBoxOrient: "vertical",
                           overflow: "hidden",
-                          minHeight: "42px",
+                          minHeight: 42,
                         }}
                       >
                         {dish.description}
                       </Typography>
 
-                      {/* Price */}
                       <Typography
                         variant="h6"
                         sx={{
                           color: "#D62828",
                           fontWeight: 900,
-                          mb: 1,
+                          mt: 1,
+                          fontSize: 19,
                         }}
                       >
                         ₹ {dish.price}
                       </Typography>
                     </CardContent>
 
-                    {/* Quantity Controls */}
+                    {/* QUANTITY CONTROLS */}
+
                     <CardActions
                       sx={{
-                        p: 2,
+                        px: 2,
+                        pb: 1.5,
                         pt: 0,
+                        display: "flex",
                         justifyContent: "space-between",
+                        alignItems: "center",
                         gap: 1,
                         flexWrap: "wrap",
                       }}
                     >
-                      <Stack direction="row" alignItems="center" spacing={1}>
+                      <Stack
+                        direction="row"
+                        alignItems="center"
+                        spacing={{ xs: 0.8, sm: 1 }}
+                      >
                         <IconButton
-                          onClick={() => dispatcher(decreQty({ dId }))}
+                          size="small"
+                          onClick={() =>
+                            dispatcher(decreQty({ dId }))
+                          }
                           disabled={dish.Qty <= 1}
                           sx={{
+                            width: 34,
+                            height: 34,
                             backgroundColor: "#FFF0E2",
                             color: "#E85D04",
-                            borderRadius: "10px",
-
+                            borderRadius: 1.5,
                             "&:hover": {
                               backgroundColor: "#FFE0C2",
                             },
                           }}
                         >
-                          <RemoveIcon />
+                          <RemoveIcon fontSize="small" />
                         </IconButton>
 
                         <Typography
-                          variant="h6"
                           sx={{
-                            fontWeight: 800,
+                            fontWeight: 900,
                             color: "#59351F",
-                            minWidth: 22,
+                            minWidth: 25,
                             textAlign: "center",
+                            fontSize: 17,
                           }}
                         >
                           {dish.Qty}
                         </Typography>
 
                         <IconButton
-                          onClick={() => dispatcher(increQty({ dId }))}
+                          size="small"
+                          onClick={() =>
+                            dispatcher(increQty({ dId }))
+                          }
                           sx={{
+                            width: 34,
+                            height: 34,
                             backgroundColor: "#E85D04",
                             color: "#fff",
-                            borderRadius: "10px",
-
+                            borderRadius: 1.5,
                             "&:hover": {
                               backgroundColor: "#D62828",
                             },
                           }}
                         >
-                          <AddIcon />
+                          <AddIcon fontSize="small" />
                         </IconButton>
                       </Stack>
 
-                      {/* Remove Item */}
                       <Button
-                        onClick={() => dispatcher(removeItem({ dId }))}
-                        startIcon={<DeleteOutlineIcon />}
+                        size="small"
+                        onClick={() =>
+                          dispatcher(removeItem({ dId }))
+                        }
+                        startIcon={
+                          <DeleteOutlineIcon fontSize="small" />
+                        }
                         sx={{
                           color: "#D62828",
-                          fontWeight: 700,
+                          fontWeight: 800,
+                          fontSize: 12,
                           textTransform: "none",
-
+                          px: 1,
                           "&:hover": {
                             backgroundColor: "#FFF0E2",
                           },
@@ -551,13 +612,14 @@ const Cart = () => {
 
                     <Divider sx={{ borderColor: "#F3E1D1" }} />
 
-                    {/* Subtotal */}
+                    {/* SUBTOTAL */}
+
                     <Box
                       sx={{
                         display: "flex",
                         justifyContent: "space-between",
                         alignItems: "center",
-                        px: 2.5,
+                        px: 2,
                         py: 1.5,
                         backgroundColor: "#FFFAF6",
                       }}
@@ -565,7 +627,8 @@ const Cart = () => {
                       <Typography
                         sx={{
                           color: "#8B6B58",
-                          fontWeight: 600,
+                          fontWeight: 700,
+                          fontSize: 13,
                         }}
                       >
                         Subtotal
@@ -574,7 +637,8 @@ const Cart = () => {
                       <Typography
                         sx={{
                           color: "#59351F",
-                          fontWeight: 800,
+                          fontWeight: 900,
+                          fontSize: 15,
                         }}
                       >
                         ₹ {dish.price * dish.Qty}
@@ -587,21 +651,42 @@ const Cart = () => {
           </Grid>
         </Box>
       ) : (
-        /* ================= EMPTY CART ================= */
+
+        /* EMPTY CART */
 
         <Box
           sx={{
+            minHeight: {
+              xs: "65vh",
+              md: "70vh",
+            },
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
             textAlign: "center",
-            py: 8,
+            px: 2,
           }}
         >
-          <ShoppingCartIcon
+          <Box
             sx={{
-              fontSize: 85,
-              color: "#E8CBB3",
-              mb: 2,
+              width: { xs: 110, sm: 130 },
+              height: { xs: 110, sm: 130 },
+              borderRadius: "50%",
+              backgroundColor: "#FFF0E2",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              mb: 2.5,
             }}
-          />
+          >
+            <ShoppingCartIcon
+              sx={{
+                fontSize: { xs: 55, sm: 65 },
+                color: "#E8CBB3",
+              }}
+            />
+          </Box>
 
           <Typography
             variant="h5"
@@ -609,6 +694,7 @@ const Cart = () => {
               fontWeight: 900,
               color: "#59351F",
               mb: 1,
+              fontSize: { xs: 21, sm: 25 },
             }}
           >
             Your Cart is Empty!
@@ -618,9 +704,12 @@ const Cart = () => {
             sx={{
               color: "#8B817A",
               mb: 3,
+              fontSize: { xs: 13, sm: 15 },
+              maxWidth: 350,
             }}
           >
             Looks like you haven't added any delicious food yet.
+            Explore our menu and find something tasty!
           </Typography>
 
           <Button
@@ -633,10 +722,13 @@ const Cart = () => {
               borderRadius: "30px",
               fontWeight: 800,
               textTransform: "none",
-              background: "linear-gradient(135deg, #E85D04, #D62828)",
-
+              fontSize: 14,
+              background:
+                "linear-gradient(135deg, #E85D04, #D62828)",
+              boxShadow: "0 4px 12px rgba(232,93,4,0.2)",
               "&:hover": {
-                background: "linear-gradient(135deg, #D62828, #A4161A)",
+                background:
+                  "linear-gradient(135deg, #D62828, #A4161A)",
               },
             }}
           >
