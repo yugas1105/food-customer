@@ -136,6 +136,7 @@ const OrderDetails = () => {
       sx={{
         minHeight: "80vh",
         backgroundColor: "#FFF8F0",
+        mt: 10,
         py: { xs: 4, md: 6 },
         px: { xs: 2, sm: 4, md: 7 },
       }}
@@ -147,7 +148,7 @@ const OrderDetails = () => {
           width: "100%",
         }}
       >
-        <Grid container spacing={3}>
+        <Grid container spacing={3} alignItems="stretch">
           {/* Customer Information */}
           <Grid item xs={12} md={5}>
             <Paper
@@ -317,7 +318,7 @@ const OrderDetails = () => {
               </Typography>
 
               <Typography
-                variant="h3"
+                variant="h5"
                 sx={{
                   color: "#E85D04",
                   fontWeight: 800,
@@ -372,15 +373,14 @@ const OrderDetails = () => {
                     sx={{
                       display: "flex",
                       alignItems: "center",
-                      px: 1.2,
+                      px: 1.5,
                       py: 1,
                       borderRadius: 2,
                       backgroundColor: "#FFF8F0",
                       border: "1px solid #F3E1D1",
                       minWidth: 0,
-                      maxWidth: 420,
-                      alignSelf: "flex-start",
                       width: "100%",
+                      boxSizing: "border-box",
                     }}
                   >
                     {/* Small Food Image */}

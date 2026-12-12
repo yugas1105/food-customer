@@ -208,7 +208,7 @@ const Cart = () => {
                     key={dish._id}
                     xs={12}
                     sm={6}
-                    md={4}
+                    md={3}
                     sx={{
                       display: "flex",
                       minWidth: 0,
