@@ -65,7 +65,7 @@ const Profile = () => {
   return (
     <Box
       sx={{
-        minHeight: "100VH)",
+        minHeight: "100vh",
         boxSizing: "border-box",
         backgroundColor: "#fff",
         px: 2,

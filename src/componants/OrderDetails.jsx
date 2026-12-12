@@ -179,85 +179,7 @@ const OrderDetails = () => {
     >
       <Box sx={{ maxWidth: 1500, mx: "auto" }}>
         {/* PAGE HEADER */}
-        <Box
-          sx={{
-            mb: 3,
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            gap: 2,
-          }}
-        >
-          <Box sx={{ minWidth: 0 }}>
-            <Typography
-              variant="h4"
-              fontWeight={800}
-              color="#59351F"
-              sx={{
-                fontSize: { xs: "1.7rem", sm: "2rem" },
-              }}
-            >
-              Order Details
-            </Typography>
-
-            <Typography variant="body2" color="#8B6B58" sx={{ mt: 0.5 }}>
-              View your order information and purchased items.
-            </Typography>
-
-            <Stack
-              direction="row"
-              alignItems="center"
-              spacing={1}
-              flexWrap="wrap"
-              sx={{ mt: 1.5 }}
-            >
-              <Typography variant="body2" color="#8B6B58" fontWeight={600}>
-                Order ID:
-              </Typography>
-
-              <Typography
-                variant="body2"
-                fontWeight={700}
-                color="#59351F"
-                sx={{ overflowWrap: "anywhere" }}
-              >
-                {orderData._id}
-              </Typography>
-
-              <Chip
-                label={status}
-                color={statusColor}
-                size="small"
-                sx={{
-                  fontWeight: 700,
-                  textTransform: "capitalize",
-                }}
-              />
-            </Stack>
-          </Box>
-
-          {/* ICON-ONLY BACK BUTTON */}
-          <Button
-            onClick={() => navigate("/order")}
-            aria-label="Back to orders"
-            sx={{
-              minWidth: 46,
-              width: 46,
-              height: 46,
-              flexShrink: 0,
-              borderRadius: "12px",
-              color: "#E85D04",
-              backgroundColor: "#FFF0E2",
-              border: "1px solid #F3E1D1",
-              "&:hover": {
-                backgroundColor: "#FFE0C2",
-              },
-            }}
-          >
-            <ArrowBack />
-          </Button>
-        </Box>
-
+       
         {/* MAIN CONTENT */}
         <Grid container spacing={3} alignItems="stretch">
           {/* CUSTOMER INFORMATION */}
@@ -354,7 +276,7 @@ const OrderDetails = () => {
           </Grid>
 
           {/* ORDERED ITEMS */}
-          <Grid item xs={12} md={8}>
+          <Grid item xs={12} md={12}>
             <Card
               elevation={0}
               sx={{

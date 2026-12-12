@@ -195,7 +195,7 @@ const Cart = () => {
           {/* Cart Items and Order Summary */}
           {/* Cart Items */}
           <Grid item xs={12} md={8}>
-            <Grid container spacing={3}>
+            <Grid container spacing={2}>
               {cartItem.map((dish) => {
                 const dId = dish._id;
 

@@ -170,7 +170,7 @@ const Home = () => {
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "center",
-                  alignItems: "flex-start",
+                  alignItems: "flex-end",
                   textAlign: "center",
                   px: 3,
                   pb: 3,
@@ -231,7 +231,16 @@ const Home = () => {
           alignItems: "center",
         }}
       >
-        <Box sx={{ mt: 9, mb: 4 }}>
+        <Box
+          sx={{
+            mt: 9,
+            mb: 4,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+          }}
+        >
           <Typography
             variant="h4"
             sx={{
@@ -557,18 +566,52 @@ const Home = () => {
       </Box>
 
       <Box sx={{ mt: 6 }}>
-        <Typography
-          variant="h5"
+        <Box
           sx={{
-            textAlign: "center",
-            fontWeight: "bold",
-            mb: 3,
-            color: "#333",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            mb: 4,
           }}
         >
-          🔥 Best Selling Dishes
-        </Typography>
+          <Typography
+            variant="h4"
+            sx={{
+              fontWeight: 900,
+              fontSize: { xs: "1.8rem", sm: "2.5rem" },
+              letterSpacing: "-1px",
+              background: "linear-gradient(90deg, #E85D04, #D62828)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              textAlign: "center",
+            }}
+          >
+            🔥 Best Selling Dishes
+          </Typography>
 
+          <Box
+            sx={{
+              width: 75,
+              height: 4,
+              borderRadius: 5,
+              background: "linear-gradient(90deg, #E85D04, #D62828)",
+              mt: 1.2,
+              mb: 1.5,
+            }}
+          />
+
+          <Typography
+            variant="body1"
+            sx={{
+              color: "#8B6B58",
+              fontSize: { xs: "0.9rem", sm: "1rem" },
+              textAlign: "center",
+            }}
+          >
+            Our most loved dishes, picked just for you!
+          </Typography>
+        </Box>
+        
         <List sx={{ width: "100%", maxWidth: 800, mx: "auto" }}>
           {topDishes.map((dish, index) => (
             <React.Fragment key={index}>
