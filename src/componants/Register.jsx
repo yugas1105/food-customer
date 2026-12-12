@@ -32,13 +32,14 @@ const Register = () => {
   return (
     <Box
       sx={{
-        minHeight: "90vh",
+        minHeight: "100vh",
         backgroundColor: "#FFF",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
         px: { xs: 2, sm: 3 },
-        py: 6,
+        pb: 6,
+        mt: 10,
       }}
     >
       <Box
