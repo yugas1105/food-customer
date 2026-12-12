@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 
 import {
@@ -66,13 +65,13 @@ const Cart = () => {
     };
 
     const res = await loadScript(
-      "https://checkout.razorpay.com/v1/checkout.js"
+      "https://checkout.razorpay.com/v1/checkout.js",
     );
 
     if (!res) {
       showAlert(
         "Razorpay SDK failed to load. Check your internet connection.",
-        "error"
+        "error",
       );
       return false;
     }
@@ -94,10 +93,7 @@ const Cart = () => {
         handler: function (response) {
           console.log("Payment response:", response);
 
-          showAlert(
-            "Payment completed. Verifying payment...",
-            "success"
-          );
+          showAlert("Payment completed. Verifying payment...", "success");
 
           // Verify payment signature on backend
           // Do not clear cart before backend verification
@@ -212,7 +208,7 @@ const Cart = () => {
                     key={dish._id}
                     xs={12}
                     sm={6}
-                    md={3}
+                    md={4}
                     sx={{
                       display: "flex",
                       minWidth: 0,
@@ -221,11 +217,11 @@ const Cart = () => {
                     <Card
                       sx={{
                         width: "100%",
-                        minWidth: 0,
                         height: "100%",
-                        minHeight: 390,
+                        minHeight: 420,
                         display: "flex",
                         flexDirection: "column",
+                        position: "relative",
                         borderRadius: "18px",
                         overflow: "hidden",
                         backgroundColor: "#fff",
@@ -234,46 +230,61 @@ const Cart = () => {
                         transition: "all 0.3s ease",
 
                         "&:hover": {
-                          transform: "translateY(-5px)",
-                          boxShadow: "0 10px 25px rgba(89,53,31,0.15)",
+                          transform: "translateY(-8px)",
+                          boxShadow: "0 12px 28px rgba(89,53,31,0.18)",
                         },
                       }}
                     >
                       {/* Food Image */}
-                      <CardMedia
-                        component="img"
-                        image={getImageUrl(dish.image)}
-                        alt={dish.foodname}
-                        sx={{
-                          width: "100%",
-                          height: {
-                            xs: 190,
-                            sm: 180,
-                            md: 190,
-                          },
-                          minHeight: {
-                            xs: 190,
-                            sm: 180,
-                            md: 190,
-                          },
-                          maxHeight: {
-                            xs: 190,
-                            sm: 180,
-                            md: 190,
-                          },
-                          objectFit: "cover",
-                          objectPosition: "center",
-                          display: "block",
-                          flexShrink: 0,
-                        }}
-                      />
+                      <Box sx={{ position: "relative", overflow: "hidden" }}>
+                        <CardMedia
+                          component="img"
+                          image={getImageUrl(dish.image)}
+                          alt={dish.foodname}
+                          sx={{
+                            width: "100%",
+                            height: 200,
+                            objectFit: "cover",
+                            objectPosition: "center",
+                            display: "block",
+                            transition: "transform 0.4s ease",
+
+                            "&:hover": {
+                              transform: "scale(1.04)",
+                            },
+                          }}
+                        />
+                      </Box>
+
+                      {/* Category Label */}
+                      <Box sx={{ px: 2.2, pt: 1.5 }}>
+                        <Typography
+                          component="span"
+                          sx={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            color: "#E85D04",
+                            backgroundColor: "#FFF1E6",
+                            px: 1.3,
+                            py: 0.5,
+                            borderRadius: "6px",
+                            fontSize: "11px",
+                            fontWeight: 800,
+                            letterSpacing: "0.6px",
+                            textTransform: "uppercase",
+                          }}
+                        >
+                          {dish.category?.replace("-", " ")}
+                        </Typography>
+                      </Box>
 
                       {/* Food Details */}
                       <CardContent
                         sx={{
-                          px: 2.5,
-                          py: 2,
                           flexGrow: 1,
+                          p: 2.2,
+                          pt: 1.5,
+                          pb: 1,
                         }}
                       >
                         <Typography
@@ -281,7 +292,7 @@ const Cart = () => {
                           sx={{
                             fontWeight: 800,
                             color: "#59351F",
-                            mb: 0.5,
+                            mb: 1,
                           }}
                         >
                           {dish.foodname}
@@ -292,54 +303,41 @@ const Cart = () => {
                           sx={{
                             color: "#8B817A",
                             fontSize: "13px",
-                            mb: 1,
+                            lineHeight: 1.6,
                             display: "-webkit-box",
                             WebkitLineClamp: 2,
                             WebkitBoxOrient: "vertical",
                             overflow: "hidden",
-                            minHeight: "36px",
+                            minHeight: "42px",
                           }}
                         >
                           {dish.description}
                         </Typography>
 
+                        {/* Price */}
                         <Typography
+                          variant="h6"
                           sx={{
                             color: "#D62828",
                             fontWeight: 900,
-                            fontSize: "18px",
+                            mb: 1,
                           }}
                         >
                           ₹ {dish.price}
-                        </Typography>
-
-                        <Typography
-                          variant="caption"
-                          sx={{
-                            color: "#8B817A",
-                            textTransform: "capitalize",
-                          }}
-                        >
-                          {dish.category}
                         </Typography>
                       </CardContent>
 
                       {/* Quantity Controls */}
                       <CardActions
                         sx={{
-                          px: 2,
-                          pb: 2,
+                          p: 2,
                           pt: 0,
                           justifyContent: "space-between",
-                          flexWrap: "wrap",
                           gap: 1,
+                          flexWrap: "wrap",
                         }}
                       >
-                        <Stack
-                          direction="row"
-                          alignItems="center"
-                          spacing={1}
-                        >
+                        <Stack direction="row" alignItems="center" spacing={1}>
                           <IconButton
                             onClick={() => dispatcher(decreQty({ dId }))}
                             disabled={dish.Qty <= 1}
@@ -406,8 +404,10 @@ const Cart = () => {
                         sx={{
                           display: "flex",
                           justifyContent: "space-between",
+                          alignItems: "center",
                           px: 2.5,
                           py: 1.5,
+                          backgroundColor: "#FFFAF6",
                         }}
                       >
                         <Typography
@@ -469,9 +469,7 @@ const Cart = () => {
                 justifyContent="space-between"
                 sx={{ mb: 2 }}
               >
-                <Typography sx={{ color: "#8B6B58" }}>
-                  Total Items
-                </Typography>
+                <Typography sx={{ color: "#8B6B58" }}>Total Items</Typography>
 
                 <Typography
                   sx={{
@@ -479,10 +477,7 @@ const Cart = () => {
                     fontWeight: 700,
                   }}
                 >
-                  {cartItem.reduce(
-                    (total, item) => total + item.Qty,
-                    0
-                  )}
+                  {cartItem.reduce((total, item) => total + item.Qty, 0)}
                 </Typography>
               </Stack>
 
@@ -491,9 +486,7 @@ const Cart = () => {
                 justifyContent="space-between"
                 sx={{ mb: 2 }}
               >
-                <Typography sx={{ color: "#8B6B58" }}>
-                  Subtotal
-                </Typography>
+                <Typography sx={{ color: "#8B6B58" }}>Subtotal</Typography>
 
                 <Typography
                   sx={{
@@ -584,8 +577,7 @@ const Cart = () => {
                   boxShadow: "0 5px 15px rgba(232,93,4,0.25)",
 
                   "&:hover": {
-                    background:
-                      "linear-gradient(135deg, #D62828, #A4161A)",
+                    background: "linear-gradient(135deg, #D62828, #A4161A)",
                     transform: "translateY(-2px)",
                     boxShadow: "0 8px 20px rgba(214,40,40,0.3)",
                   },
@@ -613,10 +605,7 @@ const Cart = () => {
                   }}
                 />
 
-                <Typography
-                  variant="caption"
-                  sx={{ color: "#8B6B58" }}
-                >
+                <Typography variant="caption" sx={{ color: "#8B6B58" }}>
                   Secure payment powered by Razorpay
                 </Typography>
               </Stack>
