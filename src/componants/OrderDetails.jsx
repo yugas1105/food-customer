@@ -135,7 +135,7 @@ const OrderDetails = () => {
     <Box
       sx={{
         minHeight: "80vh",
-        backgroundColor: "#FFF8F0",
+        backgroundColor: "#FFF",
         mt: 10,
         pt:2,
         pb:6,

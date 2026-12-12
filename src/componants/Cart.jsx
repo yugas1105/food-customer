@@ -193,38 +193,37 @@ const Cart = () => {
           <Paper
             elevation={0}
             sx={{
-              p: { xs: 2, sm: 2.5 },
-              mb: 3,
-              borderRadius: 3,
+              p: { xs: 1.5, sm: 2 },
+              mb: 2,
+              borderRadius: 2.5,
               backgroundColor: "#fff",
               border: "1px solid #F0E2D8",
-              boxShadow: "0 3px 12px rgba(89,53,31,0.06)",
+              boxShadow: "0 2px 10px rgba(89,53,31,0.05)",
               width: "100%",
               boxSizing: "border-box",
             }}
           >
             {/* Heading */}
             <Typography
-              variant="h6"
               sx={{
                 fontWeight: 800,
                 color: "#59351F",
-                mb: 1.5,
-                fontSize: "18px",
+                fontSize: "16px",
+                mb: 1,
               }}
             >
               Order Summary
             </Typography>
 
-            <Divider sx={{ mb: 2, borderColor: "#F0E2D8" }} />
+            <Divider sx={{ mb: 1.5, borderColor: "#F0E2D8" }} />
 
             {/* Summary Details */}
-            <Grid container spacing={2}>
+            <Grid container spacing={1}>
               <Grid item xs={6} sm={3}>
                 <Typography variant="caption" color="#8B6B58">
                   Total Items
                 </Typography>
-                <Typography fontWeight={700} color="#59351F">
+                <Typography fontWeight={700} fontSize="14px" color="#59351F">
                   {cartItem.reduce((total, item) => total + item.Qty, 0)}
                 </Typography>
               </Grid>
@@ -233,7 +232,7 @@ const Cart = () => {
                 <Typography variant="caption" color="#8B6B58">
                   Subtotal
                 </Typography>
-                <Typography fontWeight={700} color="#59351F">
+                <Typography fontWeight={700} fontSize="14px" color="#59351F">
                   ₹ {cartTotal}
                 </Typography>
               </Grid>
@@ -242,7 +241,7 @@ const Cart = () => {
                 <Typography variant="caption" color="#8B6B58">
                   Delivery Charges
                 </Typography>
-                <Typography fontWeight={700} color="#16834A">
+                <Typography fontWeight={700} fontSize="14px" color="#16834A">
                   Free
                 </Typography>
               </Grid>
@@ -251,34 +250,38 @@ const Cart = () => {
                 <Typography variant="caption" color="#8B6B58">
                   Grand Total
                 </Typography>
-                <Typography
-                  sx={{
-                    color: "#D62828",
-                    fontWeight: 900,
-                    fontSize: "19px",
-                  }}
-                >
+                <Typography fontWeight={900} fontSize="16px" color="#D62828">
                   ₹ {cartTotal}
                 </Typography>
               </Grid>
             </Grid>
 
-            <Divider sx={{ my: 2, borderColor: "#F0E2D8" }} />
-
-            {/* Bottom Section */}
+            {/* Compact Bottom Section */}
             <Box
               sx={{
+                mt: 1.5,
+                pt: 1.2,
+                borderTop: "1px solid #F0E2D8",
                 display: "flex",
-                flexDirection: { xs: "column", sm: "row" },
                 alignItems: "center",
                 justifyContent: "space-between",
-                gap: 1.5,
+                gap: 1,
               }}
             >
-              <Stack direction="row" alignItems="center" spacing={0.8}>
-                <PaymentIcon sx={{ fontSize: 17, color: "#8B6B58" }} />
-                <Typography variant="caption" color="#8B6B58">
-                  Secure payment powered by Razorpay
+              <Stack
+                direction="row"
+                alignItems="center"
+                spacing={0.6}
+                sx={{ minWidth: 0 }}
+              >
+                <PaymentIcon sx={{ fontSize: 15, color: "#8B6B58" }} />
+                <Typography
+                  sx={{
+                    color: "#8B6B58",
+                    fontSize: "11px",
+                  }}
+                >
+                  Secure payment by Razorpay
                 </Typography>
               </Stack>
 
@@ -288,24 +291,25 @@ const Cart = () => {
                 disabled={loading || cartItem.length === 0}
                 startIcon={
                   loading ? (
-                    <CircularProgress size={15} color="inherit" />
+                    <CircularProgress size={13} color="inherit" />
                   ) : (
-                    <PaymentIcon sx={{ fontSize: 17 }} />
+                    <PaymentIcon sx={{ fontSize: 15 }} />
                   )
                 }
                 sx={{
-                  minWidth: { xs: "100%", sm: 175 },
-                  px: 2.5,
-                  py: 1,
-                  borderRadius: 2,
-                  fontSize: "13px",
+                  flexShrink: 0,
+                  minWidth: 145,
+                  px: 2,
+                  py: 0.7,
+                  borderRadius: 1.5,
+                  fontSize: "12px",
                   fontWeight: 700,
                   textTransform: "none",
                   background: "linear-gradient(135deg, #E85D04, #D62828)",
                   boxShadow: "none",
                   "&:hover": {
                     background: "linear-gradient(135deg, #D62828, #A4161A)",
-                    boxShadow: "0 4px 10px rgba(214,40,40,0.18)",
+                    boxShadow: "0 3px 8px rgba(214,40,40,0.15)",
                   },
                   "&:disabled": {
                     background: "#D6C6BA",
@@ -356,7 +360,6 @@ const Cart = () => {
                   <Card
                     sx={{
                       width: "100%",
-                      minWidth: "300px",
                       height: 420,
                       minHeight: 420,
                       maxWidth: "100%",
@@ -384,6 +387,7 @@ const Cart = () => {
                         alt={dish.foodname}
                         sx={{
                           width: "100%",
+                          minWidth: "300px",
                           height: 200,
                           objectFit: "cover",
                           objectPosition: "center",
