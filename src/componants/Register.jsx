@@ -60,23 +60,7 @@ const Register = () => {
       >
         {/* Heading */}
         <Box sx={{ textAlign: "center", mb: 1 }}>
-          <Box
-            sx={{
-              width: 70,
-              height: 70,
-              mx: "auto",
-              mb: 2,
-              borderRadius: "50%",
-              backgroundColor: "#FFF0E2",
-              color: "#E85D04",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <RestaurantIcon sx={{ fontSize: 38 }} />
-          </Box>
-
+          
           <Typography
             variant="h4"
             sx={{
