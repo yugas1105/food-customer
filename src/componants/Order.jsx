@@ -39,9 +39,7 @@ const Order = () => {
           customerId: userData._id,
         });
 
-        setAllOrdersData(
-          Array.isArray(result.data) ? result.data : []
-        );
+        setAllOrdersData(Array.isArray(result.data) ? result.data : []);
       } catch (error) {
         console.error("Error fetching orders:", error);
         setError("Unable to load your orders. Please try again.");
@@ -107,14 +105,13 @@ const Order = () => {
       sx={{
         minHeight: "100vh",
         backgroundColor: "#FFF",
-        
+
         pt: { xs: 7, md: 12 },
         pb: 8,
         px: { xs: 2, sm: 4, md: 7 },
       }}
     >
       <Box sx={{ maxWidth: 1250, mx: "auto" }}>
-          
         {loading ? (
           <Box
             sx={{
@@ -136,9 +133,7 @@ const Order = () => {
               backgroundColor: "#fff",
             }}
           >
-            <Typography sx={{ color: "#D62828", mb: 2 }}>
-              {error}
-            </Typography>
+            <Typography sx={{ color: "#D62828", mb: 2 }}>{error}</Typography>
 
             <Button
               variant="contained"
@@ -188,12 +183,9 @@ const Order = () => {
               No Orders Yet!
             </Typography>
 
-            <Typography
-              variant="body1"
-              sx={{ color: "#8B6B58", mb: 3 }}
-            >
-              You haven't placed any orders. Explore our delicious menu
-              and order your favorite food.
+            <Typography variant="body1" sx={{ color: "#8B6B58", mb: 3 }}>
+              You haven't placed any orders. Explore our delicious menu and
+              order your favorite food.
             </Typography>
 
             <Button
@@ -295,10 +287,7 @@ const Order = () => {
                       }}
                     >
                       {styles.icon}
-                      <Typography
-                        variant="body2"
-                        sx={{ fontWeight: 700 }}
-                      >
+                      <Typography variant="body2" sx={{ fontWeight: 700 }}>
                         {styles.label}
                       </Typography>
                     </Box>
@@ -311,10 +300,7 @@ const Order = () => {
                         mb: 2.5,
                       }}
                     >
-                      <Typography
-                        variant="caption"
-                        sx={{ color: "#8B6B58" }}
-                      >
+                      <Typography variant="caption" sx={{ color: "#8B6B58" }}>
                         Total Amount
                       </Typography>
 
@@ -340,8 +326,7 @@ const Order = () => {
                         borderRadius: 2,
                         fontWeight: 700,
                         textTransform: "capitalize",
-                        background:
-                          "linear-gradient(135deg, #E85D04, #D62828)",
+                        background: "linear-gradient(135deg, #E85D04, #D62828)",
                         "&:hover": {
                           background:
                             "linear-gradient(135deg, #D62828, #A4161A)",

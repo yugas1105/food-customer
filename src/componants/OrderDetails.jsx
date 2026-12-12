@@ -26,16 +26,14 @@ import {
 } from "@mui/icons-material";
 
 import { useLocation, useNavigate } from "react-router-dom";
-import API from "../API"; 
+import API from "../API";
 
 const OrderDetails = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
   const orderData =
-    location.state?.orderData ||
-    location.state?.order ||
-    location.state;
+    location.state?.orderData || location.state?.order || location.state;
 
   // Handle missing order data
   if (!orderData || !orderData._id) {
@@ -87,10 +85,10 @@ const OrderDetails = () => {
     status.toLowerCase() === "delivered"
       ? "success"
       : status.toLowerCase() === "cancelled"
-      ? "error"
-      : status.toLowerCase() === "pending"
-      ? "warning"
-      : "info";
+        ? "error"
+        : status.toLowerCase() === "pending"
+          ? "warning"
+          : "info";
 
   const getFoodDetails = (item) => {
     // Supports the existing item structure: item.dish.food
@@ -98,12 +96,7 @@ const OrderDetails = () => {
   };
 
   const getQuantity = (item) => {
-    return (
-      item?.dish?.quantity ||
-      item?.quantity ||
-      item?.Qty ||
-      1
-    );
+    return item?.dish?.quantity || item?.quantity || item?.Qty || 1;
   };
 
   const getItemPrice = (item) => {
@@ -116,12 +109,12 @@ const OrderDetails = () => {
   }, 0);
 
   const totalAmount = Number(
-    orderData.totalPrice ?? orderData.totalAmount ?? calculatedTotal
+    orderData.totalPrice ?? orderData.totalAmount ?? calculatedTotal,
   );
 
   const handleDeleteOrder = async () => {
     const confirmed = window.confirm(
-      "Are you sure you want to delete this order?"
+      "Are you sure you want to delete this order?",
     );
 
     if (!confirmed) return;
@@ -137,9 +130,7 @@ const OrderDetails = () => {
       navigate("/order");
     } catch (error) {
       console.error("Delete order error:", error);
-      alert(
-        error.response?.data?.message || "Unable to delete order."
-      );
+      alert(error.response?.data?.message || "Unable to delete order.");
     }
   };
 
@@ -148,12 +139,7 @@ const OrderDetails = () => {
   };
 
   const detailRow = (Icon, label, value) => (
-    <Stack
-      direction="row"
-      alignItems="center"
-      spacing={2}
-      sx={{ py: 1.5 }}
-    >
+    <Stack direction="row" alignItems="center" spacing={2} sx={{ py: 1.5 }}>
       <Avatar
         sx={{
           width: 40,
@@ -166,11 +152,7 @@ const OrderDetails = () => {
       </Avatar>
 
       <Box sx={{ minWidth: 0, flex: 1 }}>
-        <Typography
-          variant="caption"
-          color="text.secondary"
-          fontWeight={600}
-        >
+        <Typography variant="caption" color="text.secondary" fontWeight={600}>
           {label}
         </Typography>
 
@@ -218,11 +200,7 @@ const OrderDetails = () => {
               Order Details
             </Typography>
 
-            <Typography
-              variant="body2"
-              color="#8B6B58"
-              sx={{ mt: 0.5 }}
-            >
+            <Typography variant="body2" color="#8B6B58" sx={{ mt: 0.5 }}>
               View your order information and purchased items.
             </Typography>
 
@@ -233,11 +211,7 @@ const OrderDetails = () => {
               flexWrap="wrap"
               sx={{ mt: 1.5 }}
             >
-              <Typography
-                variant="body2"
-                color="#8B6B58"
-                fontWeight={600}
-              >
+              <Typography variant="body2" color="#8B6B58" fontWeight={600}>
                 Order ID:
               </Typography>
 
@@ -314,18 +288,11 @@ const OrderDetails = () => {
                   </Avatar>
 
                   <Box>
-                    <Typography
-                      variant="h6"
-                      fontWeight={800}
-                      color="#59351F"
-                    >
+                    <Typography variant="h6" fontWeight={800} color="#59351F">
                       Customer Information
                     </Typography>
 
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                    >
+                    <Typography variant="caption" color="text.secondary">
                       Customer and delivery details
                     </Typography>
                   </Box>
@@ -333,22 +300,14 @@ const OrderDetails = () => {
 
                 <Divider sx={{ mb: 1 }} />
 
-                {detailRow(
-                  Person,
-                  "Customer Name",
-                  customer.name
-                )}
+                {detailRow(Person, "Customer Name", customer.name)}
 
-                {detailRow(
-                  Email,
-                  "Email Address",
-                  customer.email
-                )}
+                {detailRow(Email, "Email Address", customer.email)}
 
                 {detailRow(
                   Phone,
                   "Phone Number",
-                  customer.Phone || customer.phone
+                  customer.Phone || customer.phone,
                 )}
 
                 <Divider sx={{ my: 1 }} />
@@ -378,26 +337,15 @@ const OrderDetails = () => {
                 </Stack>
 
                 <Box sx={{ pl: 1 }}>
-                  <Typography
-                    variant="body2"
-                    color="#59351F"
-                    fontWeight={600}
-                  >
+                  <Typography variant="body2" color="#59351F" fontWeight={600}>
                     {customer.address?.street || "Street not available"}
                   </Typography>
 
-                  <Typography
-                    variant="body2"
-                    color="#8B6B58"
-                    sx={{ mt: 0.5 }}
-                  >
+                  <Typography variant="body2" color="#8B6B58" sx={{ mt: 0.5 }}>
                     {customer.address?.city || ""}
                   </Typography>
 
-                  <Typography
-                    variant="body2"
-                    color="#8B6B58"
-                  >
+                  <Typography variant="body2" color="#8B6B58">
                     {customer.address?.postalCode || ""}
                   </Typography>
                 </Box>
@@ -433,18 +381,11 @@ const OrderDetails = () => {
                   </Avatar>
 
                   <Box>
-                    <Typography
-                      variant="h6"
-                      fontWeight={800}
-                      color="#59351F"
-                    >
+                    <Typography variant="h6" fontWeight={800} color="#59351F">
                       Ordered Items
                     </Typography>
 
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                    >
+                    <Typography variant="caption" color="text.secondary">
                       {items.length} item(s) in this order
                     </Typography>
                   </Box>
@@ -477,8 +418,7 @@ const OrderDetails = () => {
                             transition: "all 0.25s ease",
                             "&:hover": {
                               borderColor: "#E85D04",
-                              boxShadow:
-                                "0 5px 15px rgba(89,53,31,0.08)",
+                              boxShadow: "0 5px 15px rgba(89,53,31,0.08)",
                               transform: "translateY(-2px)",
                             },
                           }}
@@ -493,9 +433,7 @@ const OrderDetails = () => {
                               flexShrink: 0,
                             }}
                           >
-                            <Restaurant
-                              sx={{ fontSize: { xs: 30, sm: 38 } }}
-                            />
+                            <Restaurant sx={{ fontSize: { xs: 30, sm: 38 } }} />
                           </Avatar>
 
                           {/* FOOD DETAILS */}
@@ -623,19 +561,12 @@ const OrderDetails = () => {
                         Total Order Amount
                       </Typography>
 
-                      <Typography
-                        variant="caption"
-                        color="text.secondary"
-                      >
+                      <Typography variant="caption" color="text.secondary">
                         Including all ordered items
                       </Typography>
                     </Box>
 
-                    <Typography
-                      variant="h5"
-                      fontWeight={900}
-                      color="#E85D04"
-                    >
+                    <Typography variant="h5" fontWeight={900} color="#E85D04">
                       ₹{totalAmount.toFixed(2)}
                     </Typography>
                   </Stack>
