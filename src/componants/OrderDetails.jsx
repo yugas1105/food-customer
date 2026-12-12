@@ -137,7 +137,8 @@ const OrderDetails = () => {
         minHeight: "80vh",
         backgroundColor: "#FFF8F0",
         mt: 10,
-        py: { xs: 4, md: 6 },
+        pt:2,
+        pb:6,
         px: { xs: 2, sm: 4, md: 7 },
       }}
     >
