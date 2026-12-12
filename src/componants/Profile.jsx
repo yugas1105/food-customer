@@ -82,7 +82,7 @@ const Profile = () => {
           width: "100%",
           maxWidth: 950,
           borderRadius: 4,
-          mt:12,
+          mt:10,
           overflow: "hidden",
           border: "1px solid #F0E2D8",
           boxShadow: "0 10px 35px rgba(89, 53, 31, 0.09)",

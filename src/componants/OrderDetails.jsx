@@ -1,4 +1,6 @@
+
 import React from "react";
+
 import {
   Box,
   Button,
@@ -17,28 +19,41 @@ import {
   LocationOn,
   Phone,
   ReceiptLong,
-  Cancel,
   ShoppingBag,
   ArrowBack,
   Print,
+  Delete,
 } from "@mui/icons-material";
 
 import { useLocation, useNavigate } from "react-router-dom";
+
 import { useAlert } from "../custom/CustomAlert";
+
 import { PDFDownloadLink } from "@react-pdf/renderer";
+
 import BillPDF from "../template/BillPDF";
+
 import API from "../API";
+
 import getImageUrl from "../utils/getImageUrl";
 
 const OrderDetails = () => {
   const location = useLocation();
   const orderData = location.state;
+
   const navigate = useNavigate();
+
   const { showAlert } = useAlert();
 
+  // Delete Order
   const deleteOrderReq = async (orderId) => {
+    if (!orderId) {
+      showAlert("Order ID not found", "error");
+      return;
+    }
+
     const confirmCancel = window.confirm(
-      "Are you sure you want to cancel this order?",
+      "Are you sure you want to delete this order?"
     );
 
     if (!confirmCancel) return;
@@ -48,17 +63,25 @@ const OrderDetails = () => {
         data: { orderId },
       });
 
-      showAlert("Order Cancelled Successfully", "success");
+      showAlert("Order Deleted Successfully", "success");
+
       navigate("/order");
     } catch (error) {
-      console.error("Error cancelling order:", error);
+      console.error("Error deleting order:", error);
+
       showAlert(
-        error.response?.data?.message || "Unable to cancel order",
-        "error",
+        error.response?.data?.message || "Unable to delete order",
+        "error"
       );
     }
   };
 
+  // Print Invoice
+  const handlePrintInvoice = () => {
+    window.print();
+  };
+
+  // Order Not Found
   if (!orderData) {
     return (
       <Box
@@ -82,7 +105,11 @@ const OrderDetails = () => {
         >
           <Typography
             variant="h5"
-            sx={{ color: "#59351F", fontWeight: 700, mb: 2 }}
+            sx={{
+              color: "#59351F",
+              fontWeight: 700,
+              mb: 2,
+            }}
           >
             Order Details Not Found
           </Typography>
@@ -114,7 +141,13 @@ const OrderDetails = () => {
         px: { xs: 2, sm: 4, md: 7 },
       }}
     >
-      <Box sx={{ maxWidth: 1200, mx: "auto" }}>
+      <Box
+        sx={{
+          maxWidth: 1200,
+          mx: "auto",
+          width: "100%",
+        }}
+      >
         {/* Heading */}
         <Box sx={{ textAlign: "center", mb: 4 }}>
           <Box
@@ -145,7 +178,13 @@ const OrderDetails = () => {
             Order Details
           </Typography>
 
-          <Typography variant="body2" sx={{ color: "#8B6B58", mt: 1 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "#8B6B58",
+              mt: 1,
+            }}
+          >
             Here's a summary of your FoodKart order.
           </Typography>
         </Box>
@@ -161,14 +200,24 @@ const OrderDetails = () => {
                 backgroundColor: "#fff",
                 border: "1px solid #F3E1D1",
                 boxShadow: "0 6px 20px rgba(89, 53, 31, 0.07)",
+                height: "100%",
+                boxSizing: "border-box",
               }}
             >
-              <Stack direction="row" alignItems="center" spacing={1.5} mb={2.5}>
+              <Stack
+                direction="row"
+                alignItems="center"
+                spacing={1.5}
+                mb={2.5}
+              >
                 <Person sx={{ color: "#E85D04", fontSize: 27 }} />
 
                 <Typography
                   variant="h6"
-                  sx={{ color: "#59351F", fontWeight: 800 }}
+                  sx={{
+                    color: "#59351F",
+                    fontWeight: 800,
+                  }}
                 >
                   Customer Information
                 </Typography>
@@ -176,29 +225,50 @@ const OrderDetails = () => {
 
               <Divider sx={{ borderColor: "#F3E1D1", mb: 2.5 }} />
 
+              {/* Customer Name */}
               <Box sx={{ mb: 2.5 }}>
                 <Typography
                   variant="caption"
-                  sx={{ color: "#8B6B58", fontWeight: 600 }}
+                  sx={{
+                    color: "#8B6B58",
+                    fontWeight: 600,
+                  }}
                 >
                   CUSTOMER NAME
                 </Typography>
 
                 <Typography
                   variant="body1"
-                  sx={{ color: "#59351F", fontWeight: 600 }}
+                  sx={{
+                    color: "#59351F",
+                    fontWeight: 600,
+                    overflowWrap: "anywhere",
+                  }}
                 >
                   {customer.name || "Not available"}
                 </Typography>
               </Box>
 
+              {/* Delivery Address */}
               <Box sx={{ mb: 2.5 }}>
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <LocationOn sx={{ color: "#E85D04", fontSize: 20 }} />
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  alignItems="center"
+                >
+                  <LocationOn
+                    sx={{
+                      color: "#E85D04",
+                      fontSize: 20,
+                    }}
+                  />
 
                   <Typography
                     variant="caption"
-                    sx={{ color: "#8B6B58", fontWeight: 600 }}
+                    sx={{
+                      color: "#8B6B58",
+                      fontWeight: 600,
+                    }}
                   >
                     DELIVERY ADDRESS
                   </Typography>
@@ -206,21 +276,43 @@ const OrderDetails = () => {
 
                 <Typography
                   variant="body1"
-                  sx={{ color: "#59351F", fontWeight: 600, mt: 0.5 }}
+                  sx={{
+                    color: "#59351F",
+                    fontWeight: 600,
+                    mt: 0.5,
+                    overflowWrap: "anywhere",
+                  }}
                 >
-                  {[address.street, address.city, address.postalCode]
+                  {[
+                    address.street,
+                    address.city,
+                    address.postalCode,
+                  ]
                     .filter(Boolean)
                     .join(", ") || "Not available"}
                 </Typography>
               </Box>
 
+              {/* Mobile Number */}
               <Box sx={{ mb: 2.5 }}>
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <Phone sx={{ color: "#E85D04", fontSize: 20 }} />
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  alignItems="center"
+                >
+                  <Phone
+                    sx={{
+                      color: "#E85D04",
+                      fontSize: 20,
+                    }}
+                  />
 
                   <Typography
                     variant="caption"
-                    sx={{ color: "#8B6B58", fontWeight: 600 }}
+                    sx={{
+                      color: "#8B6B58",
+                      fontWeight: 600,
+                    }}
                   >
                     MOBILE NUMBER
                   </Typography>
@@ -228,7 +320,11 @@ const OrderDetails = () => {
 
                 <Typography
                   variant="body1"
-                  sx={{ color: "#59351F", fontWeight: 600, mt: 0.5 }}
+                  sx={{
+                    color: "#59351F",
+                    fontWeight: 600,
+                    mt: 0.5,
+                  }}
                 >
                   {customer.Phone || "Not available"}
                 </Typography>
@@ -236,6 +332,7 @@ const OrderDetails = () => {
 
               <Divider sx={{ borderColor: "#F3E1D1", mb: 2.5 }} />
 
+              {/* Order Status */}
               <Box
                 sx={{
                   p: 2,
@@ -246,7 +343,10 @@ const OrderDetails = () => {
               >
                 <Typography
                   variant="caption"
-                  sx={{ color: "#8B6B58", fontWeight: 600 }}
+                  sx={{
+                    color: "#8B6B58",
+                    fontWeight: 600,
+                  }}
                 >
                   ORDER STATUS
                 </Typography>
@@ -257,15 +357,20 @@ const OrderDetails = () => {
                     color: "#E85D04",
                     fontWeight: 800,
                     mt: 0.5,
+                    textTransform: "capitalize",
                   }}
                 >
                   {orderData.status || "Unknown"}
                 </Typography>
               </Box>
 
+              {/* Total Amount */}
               <Typography
                 variant="caption"
-                sx={{ color: "#8B6B58", fontWeight: 600 }}
+                sx={{
+                  color: "#8B6B58",
+                  fontWeight: 600,
+                }}
               >
                 TOTAL AMOUNT
               </Typography>
@@ -293,14 +398,29 @@ const OrderDetails = () => {
                 backgroundColor: "#fff",
                 border: "1px solid #F3E1D1",
                 boxShadow: "0 6px 20px rgba(89, 53, 31, 0.07)",
+                height: "100%",
+                boxSizing: "border-box",
               }}
             >
-              <Stack direction="row" alignItems="center" spacing={1.5} mb={2.5}>
-                <ShoppingBag sx={{ color: "#E85D04", fontSize: 27 }} />
+              <Stack
+                direction="row"
+                alignItems="center"
+                spacing={1.5}
+                mb={2.5}
+              >
+                <ShoppingBag
+                  sx={{
+                    color: "#E85D04",
+                    fontSize: 27,
+                  }}
+                />
 
                 <Typography
                   variant="h6"
-                  sx={{ color: "#59351F", fontWeight: 800 }}
+                  sx={{
+                    color: "#59351F",
+                    fontWeight: 800,
+                  }}
                 >
                   Ordered Items
                 </Typography>
@@ -311,7 +431,11 @@ const OrderDetails = () => {
               <Stack spacing={2}>
                 {orderData.items?.map((dish, index) => (
                   <Card
-                    key={dish._id || dish.food?._id || index}
+                    key={
+                      dish._id ||
+                      dish.food?._id ||
+                      index
+                    }
                     elevation={0}
                     sx={{
                       display: "flex",
@@ -320,8 +444,10 @@ const OrderDetails = () => {
                       borderRadius: 2.5,
                       backgroundColor: "#FFF8F0",
                       border: "1px solid #F3E1D1",
+                      minWidth: 0,
                     }}
                   >
+                    {/* Food Image */}
                     <CardMedia
                       component="img"
                       image={
@@ -333,12 +459,14 @@ const OrderDetails = () => {
                       sx={{
                         width: { xs: 75, sm: 90 },
                         height: { xs: 75, sm: 90 },
+                        minWidth: { xs: 75, sm: 90 },
                         borderRadius: 2,
                         objectFit: "cover",
                         flexShrink: 0,
                       }}
                     />
 
+                    {/* Food Details */}
                     <CardContent
                       sx={{
                         flex: 1,
@@ -359,7 +487,10 @@ const OrderDetails = () => {
 
                       <Typography
                         variant="body2"
-                        sx={{ color: "#8B6B58", mt: 0.5 }}
+                        sx={{
+                          color: "#8B6B58",
+                          mt: 0.5,
+                        }}
                       >
                         Quantity: {dish.quantity}
                       </Typography>
@@ -378,7 +509,8 @@ const OrderDetails = () => {
                   </Card>
                 ))}
 
-                {(!orderData.items || orderData.items.length === 0) && (
+                {(!orderData.items ||
+                  orderData.items.length === 0) && (
                   <Typography color="text.secondary">
                     No items found in this order.
                   </Typography>
@@ -394,11 +526,18 @@ const OrderDetails = () => {
             mt: 4,
             display: "flex",
             justifyContent: "space-between",
-            alignItems: { xs: "stretch", sm: "center" },
-            flexDirection: { xs: "column", sm: "row" },
+            alignItems: {
+              xs: "stretch",
+              sm: "center",
+            },
+            flexDirection: {
+              xs: "column",
+              sm: "row",
+            },
             gap: 2,
           }}
         >
+          {/* Back Button */}
           <Button
             startIcon={<ArrowBack />}
             onClick={() => navigate("/order")}
@@ -413,37 +552,63 @@ const OrderDetails = () => {
           >
             Back to Orders
           </Button>
+
           <Stack
-            direction={{ xs: "column", sm: "row" }}
-            justifyContent="flex-end"
+            direction={{
+              xs: "column",
+              sm: "row",
+            }}
             spacing={2}
-            sx={{ mt: 3, width: "100%" }}
+            sx={{
+              width: {
+                xs: "100%",
+                sm: "auto",
+              },
+            }}
           >
-            <Button
-              variant="outlined"
-              startIcon={<Print />}
-              onClick={handlePrintInvoice}
-              sx={{
-                borderColor: "#E85D04",
-                color: "#E85D04",
-                borderRadius: 2,
-                px: 3,
-                py: 1.2,
-                fontWeight: 700,
-                textTransform: "none",
-                "&:hover": {
-                  borderColor: "#D62828",
-                  backgroundColor: "#FFF0E2",
-                },
+            {/* Download Invoice PDF */}
+            <PDFDownloadLink
+              document={<BillPDF order={orderData} />}
+              fileName={`FoodKart-Invoice-${orderData._id || "order"}.pdf`}
+              style={{
+                textDecoration: "none",
+                width: "100%",
               }}
             >
-              Print Invoice
-            </Button>
+              {({ loading }) => (
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  startIcon={<Print />}
+                  disabled={loading}
+                  sx={{
+                    borderColor: "#E85D04",
+                    color: "#E85D04",
+                    borderRadius: 2,
+                    px: 3,
+                    py: 1.2,
+                    fontWeight: 700,
+                    textTransform: "none",
+                    whiteSpace: "nowrap",
+                    "&:hover": {
+                      borderColor: "#D62828",
+                      backgroundColor: "#FFF0E2",
+                    },
+                  }}
+                >
+                  {loading
+                    ? "Generating PDF..."
+                    : "Download Invoice"}
+                </Button>
+              )}
+            </PDFDownloadLink>
 
+            {/* Delete Order */}
             <Button
+              fullWidth
               variant="contained"
               startIcon={<Delete />}
-              onClick={handleDeleteOrder}
+              onClick={() => deleteOrderReq(orderData._id)}
               sx={{
                 backgroundColor: "#D62828",
                 borderRadius: 2,
@@ -451,6 +616,7 @@ const OrderDetails = () => {
                 py: 1.2,
                 fontWeight: 700,
                 textTransform: "none",
+                whiteSpace: "nowrap",
                 "&:hover": {
                   backgroundColor: "#B71C1C",
                 },
