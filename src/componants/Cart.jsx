@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 
 import {
@@ -38,7 +39,9 @@ import API from "../API";
 import getImageUrl from "../utils/getImageUrl";
 
 const Cart = () => {
-  const { cartItem, cartTotal } = useSelector((state) => state.cart);
+  const { cartItem, cartTotal } = useSelector(
+    (state) => state.cart
+  );
 
   const { userData } = useSelector((state) => state.user);
 
@@ -68,14 +71,11 @@ const Cart = () => {
     };
 
     const res = await loadScript(
-      "https://checkout.razorpay.com/v1/checkout.js",
+      "https://checkout.razorpay.com/v1/checkout.js"
     );
 
     if (!res) {
-      showAlert(
-        "Razorpay SDK failed to load. Check your internet connection.",
-        "error",
-      );
+      showAlert("Razorpay SDK failed to load. Check your internet connection.", "error");
       return false;
     }
 
@@ -97,11 +97,14 @@ const Cart = () => {
         handler: function (response) {
           console.log("Payment response:", response);
 
-          // Backend signature verification is required here
+          // Verify this payment on your backend before marking
+          // the order as paid or clearing the cart.
           showAlert("Payment completed. Verifying payment...", "success");
 
-          // Do not clear cart until backend verifies payment.
-          // Add your payment verification API here.
+          // This callback currently resolves checkout success.
+          // Add server-side Razorpay signature verification here.
+          dispatcher(clearCart());
+          return true;
         },
 
         prefill: {
@@ -125,7 +128,6 @@ const Cart = () => {
 
       paymentObject.on("payment.failed", function (response) {
         console.error("Payment failed:", response.error);
-
         showAlert("Payment Failed. Please try again.", "error");
       });
 
@@ -172,6 +174,7 @@ const Cart = () => {
       showAlert("Order created successfully", "success");
 
       await handlePayment();
+
     } catch (error) {
       console.error(error);
       showAlert("Unable to place order", "error");
@@ -184,18 +187,48 @@ const Cart = () => {
     <Box
       sx={{
         minHeight: "100vh",
-        backgroundColor: "#fff",
+        backgroundColor: "#FFF8F0",
         pt: 13,
         pb: 6,
         px: { xs: 2, md: 5 },
       }}
     >
+      {/* Page Heading */}
+      <Box sx={{ textAlign: "center", mb: 5 }}>
+        <ShoppingCartIcon
+          sx={{
+            fontSize: 45,
+            color: "#E85D04",
+            mb: 1,
+          }}
+        />
+
+        <Typography
+          variant="h4"
+          sx={{
+            fontWeight: 900,
+            color: "#59351F",
+            mb: 1,
+          }}
+        >
+          My Shopping Cart
+        </Typography>
+
+        <Typography
+          sx={{
+            color: "#8B6B58",
+            fontSize: "15px",
+          }}
+        >
+          Your favorite food is just one step away!
+        </Typography>
+      </Box>
+
       {cartItem.length > 0 ? (
-        <>
-          {/* Cart Items and Order Summary */}
+        <Grid container spacing={4}>
           {/* Cart Items */}
           <Grid item xs={12} md={8}>
-            <Grid container spacing={2}>
+            <Grid container spacing={3}>
               {cartItem.map((dish) => {
                 const dId = dish._id;
 
@@ -206,25 +239,23 @@ const Cart = () => {
                     xs={12}
                     sm={6}
                     md={6}
-                    sx={{ display: "flex" }}
                   >
                     <Card
                       sx={{
-                        width: "100%",
                         height: "100%",
-                        minHeight: 380,
-                        display: "flex",
-                        flexDirection: "column",
+                        minHeight: 350,
                         borderRadius: "18px",
                         overflow: "hidden",
                         backgroundColor: "#fff",
                         border: "1px solid #F3E1D1",
-                        boxShadow: "0 4px 15px rgba(89,53,31,0.08)",
+                        boxShadow:
+                          "0 4px 15px rgba(89,53,31,0.08)",
                         transition: "all 0.3s ease",
 
                         "&:hover": {
                           transform: "translateY(-5px)",
-                          boxShadow: "0 10px 25px rgba(89,53,31,0.15)",
+                          boxShadow:
+                            "0 10px 25px rgba(89,53,31,0.15)",
                         },
                       }}
                     >
@@ -234,15 +265,13 @@ const Cart = () => {
                         image={getImageUrl(dish.image)}
                         alt={dish.foodname}
                         sx={{
-                          width: "100%",
-                          height: 180,
+                          height: 170,
                           objectFit: "cover",
-                          flexShrink: 0,
                         }}
                       />
 
                       {/* Food Details */}
-                      <CardContent sx={{ px: 2.5, flexGrow: 1 }}>
+                      <CardContent sx={{ px: 2.5 }}>
                         <Typography
                           variant="h6"
                           sx={{
@@ -297,17 +326,23 @@ const Cart = () => {
                           pb: 2,
                           pt: 0,
                           justifyContent: "space-between",
-                          mt: "auto",
                         }}
                       >
-                        <Stack direction="row" alignItems="center" spacing={1}>
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          spacing={1}
+                        >
                           <IconButton
-                            onClick={() => dispatcher(decreQty({ dId }))}
+                            onClick={() =>
+                              dispatcher(decreQty({ dId }))
+                            }
                             disabled={dish.Qty <= 1}
                             sx={{
                               backgroundColor: "#FFF0E2",
                               color: "#E85D04",
                               borderRadius: "10px",
+
                               "&:hover": {
                                 backgroundColor: "#FFE0C2",
                               },
@@ -329,11 +364,14 @@ const Cart = () => {
                           </Typography>
 
                           <IconButton
-                            onClick={() => dispatcher(increQty({ dId }))}
+                            onClick={() =>
+                              dispatcher(increQty({ dId }))
+                            }
                             sx={{
                               backgroundColor: "#E85D04",
                               color: "#fff",
                               borderRadius: "10px",
+
                               "&:hover": {
                                 backgroundColor: "#D62828",
                               },
@@ -343,13 +381,17 @@ const Cart = () => {
                           </IconButton>
                         </Stack>
 
+                        {/* Remove Item */}
                         <Button
-                          onClick={() => dispatcher(removeItem({ dId }))}
+                          onClick={() =>
+                            dispatcher(removeItem({ dId }))
+                          }
                           startIcon={<DeleteOutlineIcon />}
                           sx={{
                             color: "#D62828",
                             fontWeight: 700,
                             textTransform: "none",
+
                             "&:hover": {
                               backgroundColor: "#FFF0E2",
                             },
@@ -368,7 +410,6 @@ const Cart = () => {
                           justifyContent: "space-between",
                           px: 2.5,
                           py: 1.5,
-                          mt: "auto",
                         }}
                       >
                         <Typography
@@ -395,7 +436,200 @@ const Cart = () => {
               })}
             </Grid>
           </Grid>
-        </>
+
+          {/* Order Summary */}
+          <Grid item xs={12} md={4}>
+            <Paper
+              elevation={0}
+              sx={{
+                p: 3,
+                borderRadius: "20px",
+                backgroundColor: "#fff",
+                border: "1px solid #F3E1D1",
+                boxShadow:
+                  "0 5px 20px rgba(89,53,31,0.08)",
+                position: { md: "sticky" },
+                top: { md: 100 },
+              }}
+            >
+              <Typography
+                variant="h5"
+                sx={{
+                  fontWeight: 900,
+                  color: "#59351F",
+                  mb: 2,
+                }}
+              >
+                Order Summary
+              </Typography>
+
+              <Divider sx={{ mb: 3 }} />
+
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                sx={{ mb: 2 }}
+              >
+                <Typography sx={{ color: "#8B6B58" }}>
+                  Total Items
+                </Typography>
+
+                <Typography
+                  sx={{
+                    color: "#59351F",
+                    fontWeight: 700,
+                  }}
+                >
+                  {cartItem.reduce(
+                    (total, item) => total + item.Qty,
+                    0
+                  )}
+                </Typography>
+              </Stack>
+
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                sx={{ mb: 2 }}
+              >
+                <Typography sx={{ color: "#8B6B58" }}>
+                  Subtotal
+                </Typography>
+
+                <Typography
+                  sx={{
+                    color: "#59351F",
+                    fontWeight: 700,
+                  }}
+                >
+                  ₹ {cartTotal}
+                </Typography>
+              </Stack>
+
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                sx={{ mb: 3 }}
+              >
+                <Typography sx={{ color: "#8B6B58" }}>
+                  Delivery Charges
+                </Typography>
+
+                <Typography
+                  sx={{
+                    color: "#E85D04",
+                    fontWeight: 700,
+                  }}
+                >
+                  Free
+                </Typography>
+              </Stack>
+
+              <Divider sx={{ mb: 3 }} />
+
+              {/* Grand Total */}
+              <Box
+                sx={{
+                  backgroundColor: "#FFF0E2",
+                  borderRadius: "14px",
+                  p: 2,
+                  mb: 3,
+                }}
+              >
+                <Stack
+                  direction="row"
+                  justifyContent="space-between"
+                  alignItems="center"
+                >
+                  <Typography
+                    sx={{
+                      fontWeight: 800,
+                      color: "#59351F",
+                    }}
+                  >
+                    Grand Total
+                  </Typography>
+
+                  <Typography
+                    variant="h5"
+                    sx={{
+                      fontWeight: 900,
+                      color: "#D62828",
+                    }}
+                  >
+                    ₹ {cartTotal}
+                  </Typography>
+                </Stack>
+              </Box>
+
+              {/* Payment Button */}
+              <Button
+                fullWidth
+                variant="contained"
+                onClick={placeOrder}
+                disabled={loading || cartItem.length === 0}
+                startIcon={
+                  loading ? (
+                    <CircularProgress
+                      size={18}
+                      color="inherit"
+                    />
+                  ) : (
+                    <PaymentIcon />
+                  )
+                }
+                sx={{
+                  py: 1.5,
+                  borderRadius: "30px",
+                  fontSize: "15px",
+                  fontWeight: 800,
+                  textTransform: "none",
+                  background:
+                    "linear-gradient(135deg, #E85D04, #D62828)",
+                  boxShadow:
+                    "0 5px 15px rgba(232,93,4,0.25)",
+
+                  "&:hover": {
+                    background:
+                      "linear-gradient(135deg, #D62828, #A4161A)",
+                    transform: "translateY(-2px)",
+                    boxShadow:
+                      "0 8px 20px rgba(214,40,40,0.3)",
+                  },
+
+                  "&:disabled": {
+                    background: "#D6C6BA",
+                    color: "#fff",
+                  },
+                }}
+              >
+                {loading ? "Processing..." : "Place Order"}
+              </Button>
+
+              <Stack
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+                spacing={1}
+                sx={{ mt: 2 }}
+              >
+                <PaymentIcon
+                  sx={{
+                    fontSize: 17,
+                    color: "#8B6B58",
+                  }}
+                />
+
+                <Typography
+                  variant="caption"
+                  sx={{ color: "#8B6B58" }}
+                >
+                  Secure payment powered by Razorpay
+                </Typography>
+              </Stack>
+            </Paper>
+          </Grid>
+        </Grid>
       ) : (
         /* Empty Cart */
         <Box
@@ -442,10 +676,12 @@ const Cart = () => {
               borderRadius: "30px",
               fontWeight: 800,
               textTransform: "none",
-              background: "linear-gradient(135deg, #E85D04, #D62828)",
+              background:
+                "linear-gradient(135deg, #E85D04, #D62828)",
 
               "&:hover": {
-                background: "linear-gradient(135deg, #D62828, #A4161A)",
+                background:
+                  "linear-gradient(135deg, #D62828, #A4161A)",
               },
             }}
           >
